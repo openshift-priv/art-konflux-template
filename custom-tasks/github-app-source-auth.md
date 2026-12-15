@@ -77,17 +77,3 @@ or an OCI artifact. Logs contain only a fixed success message or sanitized
 failure diagnostics. The Git configuration enables path-specific credential
 matching. Kubernetes users with Secret-read permission can still read the
 created credentials; standard namespace access controls remain applicable.
-
-## Checks
-
-The tests use temporary RSA keys and synthetic credential sentinels. They cover
-JWT signing, repository scoping, Secret ownership, redirect rejection, and
-credential-free output on success, API errors, signer failures, and unexpected
-exceptions. In a virtual environment with PyYAML installed, run:
-
-```bash
-python -m unittest discover -s custom-tasks/tests -p 'test_github_app_source_auth.py' -v
-```
-
-A live token request and private checkout require the actual app credential
-Secret and are not part of the synthetic tests.
