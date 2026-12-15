@@ -45,7 +45,21 @@ the standard x86_64, aarch64, ppc64le, and s390x workers, and the existing
 clone/build/scan task graph. A single image index combines the platform images.
 The prepared branch is resolved when cloning; its resolved commit is recorded in the task
 results and provenance. Output tags include the template PR commit and expire
-after five days. Source authentication uses PaC's generated git-auth secret.
+after five days. Source authentication uses a GitHub App installation token
+generated at runtime by `github-app-source-auth`.
+
+The `art-source-github-app` credential Secret must already exist in the tenant;
+see [GitHub App source authentication](../custom-tasks/github-app-source-auth.md)
+for its required keys. Only the authentication task mounts that Secret and runs
+as the existing `konflux-bot-0` service account. The clone and build tasks retain
+the component's build service account.
+
+The authentication task runs after `init`. It creates a unique, TaskRun-owned
+checkout Secret and returns only its name. The `git-auth` workspace references
+`$(tasks.generate-source-auth.results.secret-name)`, so clone and prefetch mount
+the generated credentials without the key or token appearing in PipelineRun
+parameters or results. Checkout waits for authentication to finish. No new RBAC
+or service accounts are required.
 
 The PipelineRun deliberately retains an embedded pipelineSpec to preserve the
 format consumed by ART automation. Keep matching bundle references synchronized

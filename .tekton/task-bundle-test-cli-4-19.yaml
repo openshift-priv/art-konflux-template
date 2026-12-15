@@ -7,6 +7,7 @@ metadata:
     build.appstudio.redhat.com/pull_request_number: '{{pull_request_number}}'
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/max-keep-runs: '3'
+    pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
     pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch
       == "main"
   labels:
@@ -151,6 +152,16 @@ spec:
         - name: kind
           value: task
         resolver: bundles
+    - name: generate-source-auth
+      runAfter:
+      - init
+      taskRef:
+        name: github-app-source-auth
+      params:
+      - name: repository
+        value: openshift-priv/oc
+      - name: app-secret-name
+        value: art-source-github-app
     - name: clone-repository
       params:
       - name: url
@@ -162,7 +173,7 @@ spec:
       - name: ociArtifactExpiresAfter
         value: $(params.image-expires-after)
       runAfter:
-      - init
+      - generate-source-auth
       taskRef:
         params:
         - name: name
@@ -529,9 +540,12 @@ spec:
       optional: true
   timeouts:
     pipeline: 12h
+  taskRunSpecs:
+  - pipelineTaskName: generate-source-auth
+    serviceAccountName: konflux-bot-0
   taskRunTemplate:
     serviceAccountName: build-pipeline-task-bundle-test-cli-4-19
   workspaces:
   - name: git-auth
     secret:
-      secretName: '{{ git_auth_secret }}'
+      secretName: '$(tasks.generate-source-auth.results.secret-name)'
