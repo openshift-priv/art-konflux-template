@@ -64,7 +64,12 @@ or wire the generated Secret into its existing clone workspace.
 
 ## Credential handling
 
-The private key is mounted read-only only into the helper step. It signs the JWT
+The private key is mounted read-only only into the helper step. Both normal
+multiline PEM and single-line PEM with spaces between body chunks are accepted.
+At runtime the task preserves the PEM markers, removes body whitespace, and
+wraps the body at 64 characters. A normalized copy is written to a task-local
+`/tmp` file with mode `0600` and removed when signing finishes, including on
+failure. The mounted Secret is not changed. It signs the JWT
 using OpenSSL; the key contents, JWT, installation token, and Kubernetes token
 are never passed as command-line arguments. API credentials are sent in HTTPS
 headers. Redirects are rejected and response bodies are never logged, including

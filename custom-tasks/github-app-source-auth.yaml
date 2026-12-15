@@ -56,6 +56,8 @@ spec:
       import ssl
       import subprocess
       import sys
+      import tempfile
+      import textwrap
       import time
       from pathlib import Path
       from urllib import error, request
@@ -74,6 +76,25 @@ spec:
           return base64.urlsafe_b64encode(value).rstrip(b"=").decode("ascii")
 
 
+      def normalize_private_key(value):
+          match = re.fullmatch(
+              r"\s*-----BEGIN (RSA PRIVATE KEY|PRIVATE KEY)-----\s*(.*?)\s*-----END \1-----\s*",
+              value,
+              flags=re.DOTALL,
+          )
+          if not match:
+              raise AuthError("Expected an unencrypted RSA or PKCS#8 PEM private key.")
+          label = match.group(1)
+          body = re.sub(r"\s+", "", match.group(2))
+          if not re.fullmatch(r"[A-Za-z0-9+/]+={0,2}", body):
+              raise AuthError("Private key PEM body is invalid; key data omitted.")
+          return (
+              "-----BEGIN " + label + "-----\n"
+              + "\n".join(textwrap.wrap(body, 64))
+              + "\n-----END " + label + "-----\n"
+          )
+
+
       def sign_jwt(app_id, key_path):
           now = int(time.time())
           header = encode(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
@@ -81,13 +102,18 @@ spec:
               json.dumps({"iat": now - 60, "exp": now + 540, "iss": app_id}).encode()
           )
           unsigned = (header + "." + payload).encode("ascii")
-          signed = subprocess.run(
-              ["openssl", "dgst", "-sha256", "-sign", str(key_path)],
-              input=unsigned,
-              stdout=subprocess.PIPE,
-              stderr=subprocess.PIPE,
-              check=False,
-          )
+          private_key = normalize_private_key(key_path.read_text())
+          # NamedTemporaryFile uses mode 0600 and removes the file on every exit path.
+          with tempfile.NamedTemporaryFile(mode="w", encoding="ascii", dir="/tmp") as key:
+              key.write(private_key)
+              key.flush()
+              signed = subprocess.run(
+                  ["openssl", "dgst", "-sha256", "-sign", key.name, "-passin", "pass:"],
+                  input=unsigned,
+                  stdout=subprocess.PIPE,
+                  stderr=subprocess.PIPE,
+                  check=False,
+              )
           if signed.returncode:
               raise AuthError("Signing the GitHub App JWT failed; signer output omitted.")
           return unsigned.decode("ascii") + "." + encode(signed.stdout)
