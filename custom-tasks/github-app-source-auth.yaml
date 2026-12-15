@@ -1,0 +1,240 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: github-app-source-auth
+  labels:
+    app.kubernetes.io/version: 0.1.0
+  annotations:
+    tekton.dev/displayName: GitHub App source authentication
+spec:
+  description: Mint a repository-scoped GitHub App installation token and create an immutable, TaskRun-owned
+    Git authentication Secret. Only the Secret name is returned.
+  params:
+  - name: repository
+    type: string
+    description: GitHub source repository in owner/repository format.
+  - name: app-secret-name
+    type: string
+    default: art-source-github-app
+    description: Existing Secret containing app-id, installation-id, and private-key.pem.
+  - name: secret-name
+    type: string
+    default: ''
+    description: Optional unique output Secret name; empty lets Kubernetes generate one. Existing Secrets
+      are never overwritten.
+  results:
+  - name: secret-name
+    description: Name of the created Git authentication Secret. No credentials are returned.
+  steps:
+  - name: generate-source-auth
+    image: quay.io/konflux-ci/task-runner:v5@sha256:dc396062b050229b8dd43964b7c6653146f1ad5936c98b8d8914c5422ca7186f
+    env:
+    - name: REPOSITORY
+      value: $(params.repository)
+    - name: SECRET_NAME
+      value: $(params.secret-name)
+    - name: TASK_NAME
+      value: $(context.taskRun.name)
+    - name: TASK_UID
+      value: $(context.taskRun.uid)
+    - name: TASK_NAMESPACE
+      value: $(context.taskRun.namespace)
+    - name: RESULT_PATH
+      value: $(results.secret-name.path)
+    volumeMounts:
+    - name: github-app
+      mountPath: /var/run/github-app
+      readOnly: true
+    script: |
+      #!/usr/bin/env python3
+      """Mint a repository-scoped token and create a TaskRun-owned Git auth Secret."""
+
+      import base64
+      import json
+      import os
+      import re
+      import ssl
+      import subprocess
+      import sys
+      import time
+      from pathlib import Path
+      from urllib import error, request
+
+
+      class AuthError(Exception):
+          """A credential-free diagnostic safe to emit to task logs."""
+
+
+      class NoRedirect(request.HTTPRedirectHandler):
+          def redirect_request(self, req, fp, code, msg, headers, newurl):
+              return None
+
+
+      def encode(value):
+          return base64.urlsafe_b64encode(value).rstrip(b"=").decode("ascii")
+
+
+      def sign_jwt(app_id, key_path):
+          now = int(time.time())
+          header = encode(json.dumps({"alg": "RS256", "typ": "JWT"}).encode())
+          payload = encode(
+              json.dumps({"iat": now - 60, "exp": now + 540, "iss": app_id}).encode()
+          )
+          unsigned = (header + "." + payload).encode("ascii")
+          signed = subprocess.run(
+              ["openssl", "dgst", "-sha256", "-sign", str(key_path)],
+              input=unsigned,
+              stdout=subprocess.PIPE,
+              stderr=subprocess.PIPE,
+              check=False,
+          )
+          if signed.returncode:
+              raise AuthError("Signing the GitHub App JWT failed; signer output omitted.")
+          return unsigned.decode("ascii") + "." + encode(signed.stdout)
+
+
+      def post_json(opener, url, bearer, body, stage):
+          req = request.Request(
+              url,
+              data=json.dumps(body).encode(),
+              method="POST",
+              headers={
+                  "Authorization": "Bearer " + bearer,
+                  "Content-Type": "application/json",
+                  "Accept": "application/json",
+                  "User-Agent": "art-github-app-source-auth",
+              },
+          )
+          try:
+              with opener.open(req, timeout=30) as response:
+                  return json.load(response)
+          except error.HTTPError as exc:
+              # HTTP response bodies and exception strings may contain credentials.
+              raise AuthError(
+                  stage + " failed (HTTP " + str(exc.code) + "); response omitted."
+              ) from None
+          except (OSError, ValueError):
+              raise AuthError(
+                  stage + " failed; transport or response details omitted."
+              ) from None
+
+
+      def validate_inputs(repository, secret_name):
+          if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+", repository):
+              raise AuthError("Repository must use the owner/repository format.")
+          if secret_name and (
+              len(secret_name) > 253
+              or not re.fullmatch(r"[a-z0-9](?:[-a-z0-9.]*[a-z0-9])?", secret_name)
+          ):
+              raise AuthError("The requested Secret name is invalid.")
+
+
+      def secret_manifest(repository, token, secret_name, task_name, task_uid):
+          metadata = {
+              "labels": {"app.kubernetes.io/managed-by": "github-app-source-auth"},
+              "ownerReferences": [
+                  {
+                      "apiVersion": "tekton.dev/v1",
+                      "kind": "TaskRun",
+                      "name": task_name,
+                      "uid": task_uid,
+                  }
+              ],
+          }
+          if secret_name:
+              metadata["name"] = secret_name
+          else:
+              metadata["generateName"] = "github-app-source-auth-"
+          credentials = "https://x-access-token:" + token + "@github.com/" + repository + "\n"
+          config = "[credential]\n\thelper = store\n\tuseHttpPath = true\n"
+          return {
+              "apiVersion": "v1",
+              "kind": "Secret",
+              "metadata": metadata,
+              "type": "Opaque",
+              "immutable": True,
+              "data": {
+                  ".git-credentials": base64.b64encode(credentials.encode()).decode(),
+                  ".gitconfig": base64.b64encode(config.encode()).decode(),
+              },
+          }
+
+
+      def main():
+          repository = os.environ["REPOSITORY"]
+          secret_name = os.environ.get("SECRET_NAME", "")
+          validate_inputs(repository, secret_name)
+          app_dir = Path("/var/run/github-app")
+          app_id = (app_dir / "app-id").read_text().strip()
+          installation_id = (app_dir / "installation-id").read_text().strip()
+          if not app_id.isdecimal() or not installation_id.isdecimal():
+              raise AuthError("GitHub App and installation IDs must be numeric.")
+          jwt = sign_jwt(app_id, app_dir / "private-key.pem")
+          github = request.build_opener(NoRedirect())
+          result = post_json(
+              github,
+              "https://api.github.com/app/installations/"
+              + installation_id
+              + "/access_tokens",
+              jwt,
+              {
+                  "repositories": [repository.split("/", 1)[1]],
+                  "permissions": {"contents": "read"},
+              },
+              "GitHub installation token request",
+          )
+          token = result.get("token")
+          if not isinstance(token, str) or not re.fullmatch(r"[A-Za-z0-9_.-]+", token):
+              raise AuthError("GitHub did not return a usable installation token.")
+          namespace = os.environ["TASK_NAMESPACE"]
+          task_name, task_uid = os.environ["TASK_NAME"], os.environ["TASK_UID"]
+          if not namespace or not task_name or not task_uid:
+              raise AuthError("TaskRun ownership information is missing.")
+          service_account = Path("/var/run/secrets/kubernetes.io/serviceaccount")
+          context = ssl.create_default_context(cafile=str(service_account / "ca.crt"))
+          kube = request.build_opener(NoRedirect(), request.HTTPSHandler(context=context))
+          host = os.environ["KUBERNETES_SERVICE_HOST"]
+          if ":" in host:
+              host = "[" + host + "]"
+          port = os.environ.get("KUBERNETES_SERVICE_PORT_HTTPS", "443")
+          created = post_json(
+              kube,
+              "https://" + host + ":" + port + "/api/v1/namespaces/" + namespace + "/secrets",
+              (service_account / "token").read_text().strip(),
+              secret_manifest(repository, token, secret_name, task_name, task_uid),
+              "Kubernetes Secret creation",
+          )
+          name = created.get("metadata", {}).get("name", "")
+          if (
+              not name
+              or len(name) > 253
+              or not re.fullmatch(r"[a-z0-9](?:[-a-z0-9.]*[a-z0-9])?", name)
+          ):
+              raise AuthError("Kubernetes did not return a valid Secret name.")
+          Path(os.environ["RESULT_PATH"]).write_text(name)
+          print("Created a transient Git authentication Secret.")
+
+
+      def entrypoint():
+          try:
+              main()
+          except AuthError as exc:
+              print(str(exc), file=sys.stderr)
+              return 1
+          except Exception:
+              # Fail closed: never print an unexpected traceback containing local credentials.
+              print(
+                  "GitHub App source authentication failed; diagnostic details omitted.",
+                  file=sys.stderr,
+              )
+              return 1
+          return 0
+
+
+      if __name__ == "__main__":
+          sys.exit(entrypoint())
+  volumes:
+  - name: github-app
+    secret:
+      secretName: $(params.app-secret-name)
+      defaultMode: 288

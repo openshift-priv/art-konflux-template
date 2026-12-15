@@ -1,0 +1,25 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  name: github-app-source-auth-on-pull-request
+  namespace: ocp-art-tenant
+  annotations:
+    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch
+      == "main"
+    pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
+spec:
+  taskRunTemplate:
+    serviceAccountName: konflux-bot-0
+  pipelineSpec:
+    tasks:
+    - name: generate-source-auth
+      taskRef:
+        name: github-app-source-auth
+      params:
+      - name: repository
+        value: openshift-priv/oc
+      - name: app-secret-name
+        value: art-source-github-app
+    results:
+    - name: secret-name
+      value: $(tasks.generate-source-auth.results.secret-name)
