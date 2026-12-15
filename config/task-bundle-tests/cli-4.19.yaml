@@ -1,0 +1,35 @@
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-cli-4-19
+  namespace: ocp-art-tenant
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-cli-4-19
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: ImageRepository
+metadata:
+  name: art-konflux-template-images
+  namespace: ocp-art-tenant
+  annotations:
+    image-controller.appstudio.redhat.com/update-component-image: 'true'
+  labels:
+    appstudio.redhat.com/application: art-konflux-template
+    appstudio.redhat.com/component: task-bundle-test-cli-4-19
+spec:
+  image:
+    name: ocp-art-tenant/art-konflux-template-images
+    visibility: private
