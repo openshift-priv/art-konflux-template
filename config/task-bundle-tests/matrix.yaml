@@ -1,0 +1,3921 @@
+source:
+  repository: https://gitlab.cee.redhat.com/hybrid-platforms/art/art-ai-helpers
+  revision: d8ca1479968c9b6a670986c176011446d9e920ae
+  path: plugins/buildvm-jenkins/skills/trigger-jobs-from-pr/config.yaml
+defaults:
+  namespace: ocp-art-tenant
+  application: art-konflux-template
+  event-repository: https://github.com/openshift-priv/art-konflux-template
+  output-repository: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  app-secret-name: art-source-github-app
+  auth-service-account: konflux-bot-0
+  priority-class: build-priority-10
+  pull-secrets:
+  - components-namespace-pull
+  - openshift-release-dev-pull-secret
+  - reg-redhat-art-bot-pull-secret
+  - reg-redhat-art-bot-pull-secret-brew
+build-data-revisions:
+  logging-6.5: 1efe765d0eadc4f7643765df361ba90f21b103ce
+  mta-8.1: d40ed83c641fa122f78bf47f86ebe70dc99ac5f8
+  oadp-1.5: e4d26626682ce8ed25bf27249d2880e57820ba13
+  openshift-4.12: b27f70e4c4923d734604461fcada66e6a34bb686
+  openshift-4.13: 1142723fbed514eb747d2befcfeb6e7de3a3b9f7
+  openshift-4.14: 240a3737fc5835c1958a09c95525ed1e614fb683
+  openshift-4.15: 7277a30fc6eee43f0511703661e1ac40e767c7ee
+  openshift-4.16: 2b9b95b48ab4ba4a2783b236f4b54055fcddf636
+  openshift-4.17: 2ef1dd58f6340d431d03692f90aa171512d2c89e
+  openshift-4.18: 416fc975480288449e0d8ab07bf99abd4675f953
+  openshift-4.19: 9f813a6adfb83e2537d28cf5d889956167dc831e
+  openshift-4.20: 7d21ae7182270b37e459c0ad557b6945bb7950b8
+  openshift-4.21: 16fc88cb84a98825cdda6c4e8a9dff8499ce8eb4
+  openshift-4.22: d365c08d96762a4082788514e0b72762d7e6e6a3
+  openshift-4.23: a9f8778df9b5a0767fa01374545851cf30dc5d17
+  openshift-5.0: f45870c165bf55c8c426c0f74d7df60cc96db15e
+tests:
+- name: task-bundle-test-vector-logging-6-5
+  group: logging-6.5
+  image: vector
+  source:
+    revision: art-logging-6.5-assembly-stream-dgk-vector
+    url: https://github.com/openshift-priv/vector
+    verified-commit: 54eecb718214a1c850e3d87d6a6b021cec670df1
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+    - type: cargo
+      path: .
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-cli-mta-8-1
+  group: mta-8.1
+  image: mta-cli
+  source:
+    revision: art-mta-8.1-assembly-stream-dgk-mta-cli
+    url: https://github.com/openshift-priv/migtools-mta-kantra
+    verified-commit: 34c556141e54b1ce7d89522b9545bdb105e4f766
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+    - type: gomod
+      path: .
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-hypershift-plugin-oadp-1-5
+  group: oadp-1.5
+  image: oadp-hypershift-velero-plugin
+  source:
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-hypershift-velero-plugin
+    url: https://github.com/openshift-priv/hypershift-oadp-plugin
+    verified-commit: ef04de06259f65605478686db640143f61dfcde2
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+    - type: gomod
+      path: .
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-kubevirt-plugin-oadp-1-5
+  group: oadp-1.5
+  image: oadp-kubevirt-velero-plugin
+  source:
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-kubevirt-velero-plugin
+    url: https://github.com/openshift-priv/kubevirt-velero-plugin
+    verified-commit: 3d90fd88b19436b1882701d45440362dd5e23717
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'false'
+    prefetch-input:
+    - type: gomod
+      path: .
+  enabled: false
+- name: task-bundle-test-aws-plugin-oadp-1-5
+  group: oadp-1.5
+  image: oadp-velero-plugin-for-aws
+  source:
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-velero-plugin-for-aws
+    url: https://github.com/openshift-priv/velero-plugin-for-aws
+    verified-commit: c17e8e01cc8a1cdf5b6178c8a40938a1fc20c4e0
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+    - type: gomod
+      path: .
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-4-12
+  group: openshift-4.12
+  image: openshift-base-nodejs
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-base-nodejs
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 6b41f3c1208247a8f4f491ac5ceabfa0bc8e0a56
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+          rhocp-4.12-for-rhel-8-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel8-4-12
+  group: openshift-4.12
+  image: openshift-base-rhel8
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-base-rhel8
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 765845186232579c82379c9c9267fd6be41cb2ee
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+          rhocp-4.12-for-rhel-8-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-4-12
+  group: openshift-4.12
+  image: openshift-enterprise-base
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-base
+    url: https://github.com/openshift-priv/images
+    verified-commit: 6abcfb4c7cf00563e4c5519d7c477e983db6eab0
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-12
+  group: openshift-4.12
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 14d15588e666b1eb0db913992d03a919d85870d5
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-12
+  group: openshift-4.12
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 07ed71503c1abd2a09c6ff04941a716b286a1498
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-12
+  group: openshift-4.12
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 1c7bdefe527cbfddd73cb96e2def9a0a10ea1158
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-12
+  group: openshift-4.12
+  image: ose-frr
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 4fa2e3bfc0b76493fef784153275ac7f86680c92
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+          rhocp-4.12-for-rhel-8-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-12
+  group: openshift-4.12
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 1ade69454b61815c35c33b7db86430f69cb41771
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-aus-rpms__8_DOT_6:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-12
+  group: openshift-4.12
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.12-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 369fcde1f72a9003d244aacf5b84d8e00b2140cd
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-4-13
+  group: openshift-4.13
+  image: openshift-base-nodejs
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-base-nodejs
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 9eb0f7f78a55c2ed405fff433338ae0874fbaac3
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel8-4-13
+  group: openshift-4.13
+  image: openshift-base-rhel8
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-base-rhel8
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: eb56f42541f6addf0bb8f03c70c4f312ffe6aea2
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-4-13
+  group: openshift-4.13
+  image: openshift-enterprise-base
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-base
+    url: https://github.com/openshift-priv/images
+    verified-commit: e2ac3337d914a711055be187b8b2fa5d54271ef8
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-13
+  group: openshift-4.13
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 490bd47f379d442ffa4f7ee7819c460ee55ea1cc
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-13
+  group: openshift-4.13
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: e520e179cf030eb0326424b4d28a838ed1689edf
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-13
+  group: openshift-4.13
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: f47b87316a3deb45d7c9180b200bf0264b44ca76
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-13
+  group: openshift-4.13
+  image: ose-frr
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 9dc03147b7a31cc375c658d2760a9afa02b272b1
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhocp-4.13-for-rhel-8-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-13
+  group: openshift-4.13
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 95702df4ed0e79d599fef47962a6f7c93a16903f
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-13
+  group: openshift-4.13
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.13-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: b150e6469dd3c2d08748cd36420cd67525cdf00c
+  params:
+    build-platforms:
+    - linux/x86_64
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-4-14
+  group: openshift-4.14
+  image: openshift-base-nodejs
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-nodejs
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 00c534e5404438eb7c89f51d0d50e4f0a4658429
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel8-4-14
+  group: openshift-4.14
+  image: openshift-base-rhel8
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-rhel8
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 79f7f7b11bf29ac4d474e5d3b1ab51963d712ad8
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-14
+  group: openshift-4.14
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: b01075c3cc1d78e7668b20200905b57387c6caa9
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-4-14
+  group: openshift-4.14
+  image: openshift-enterprise-base
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-base
+    url: https://github.com/openshift-priv/images
+    verified-commit: 7459aaf1c32e5554dfe791f59734c4a18605741e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-14
+  group: openshift-4.14
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 0d1f3e082a45b71e2935d0c34fd7d9e7fc23a448
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-14
+  group: openshift-4.14
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: c42153503d833b87a5cd89ac270e0275b50d9ffc
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-14
+  group: openshift-4.14
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: a84710bc556feaf7c4010238428488d20bd13fa7
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-14
+  group: openshift-4.14
+  image: ose-frr
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: b0ac2e45a7c668ee6b223fb1d70f982a89ba1565
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.14-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-14
+  group: openshift-4.14
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: c52860446004242ef788a2bc24ff8e98ea3ff954
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-14
+  group: openshift-4.14
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.14-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 3949f1ac04d87fe412a2cb99978ae3d6f02974ce
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-4-15
+  group: openshift-4.15
+  image: openshift-base-nodejs
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-nodejs
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 066f6f36df0180f3600291f4177571f8694bf11f
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel8-4-15
+  group: openshift-4.15
+  image: openshift-base-rhel8
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-rhel8
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: e2b6b7abaaff72920a70bfad18a30bbbacaafed5
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-15
+  group: openshift-4.15
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: a37454b630a19b4749bc5782bf6be306c172a1bf
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-4-15
+  group: openshift-4.15
+  image: openshift-enterprise-base
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-base
+    url: https://github.com/openshift-priv/images
+    verified-commit: 29a082c7dd7056a4b0ca9d9d65624248f376f32e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-15
+  group: openshift-4.15
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 26de623472162b1e16f323f2dee437c2a6af683b
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-15
+  group: openshift-4.15
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: f9966372f53225c16e8dc83fe038f210febf5389
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-15
+  group: openshift-4.15
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: e67500dafebf38e0b5d22db67543fd926d5c6638
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-15
+  group: openshift-4.15
+  image: ose-frr
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 2cbc594a8c72d6f846f8e6023d9573cc26124902
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_2:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.15-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-15
+  group: openshift-4.15
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: a4f7f0e07ba1efec4fce9ffaa01573dc4a3ce2b6
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-8-for-aarch64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-ppc64le-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-s390x-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+          rhel-8-for-x86_64-appstream-rpms:
+            excludepkgs: containernetworking-plugins
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-15
+  group: openshift-4.15
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.15-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 4f1f9496502f2a9746dbe977adaa81ad2ed95ae8
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-16
+  group: openshift-4.16
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 9f6fb6bcab82cc51bbb47abe7121b312a79b1c08
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-16
+  group: openshift-4.16
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 06573b0819cf9531a7f15ad51e101fcaf383fb0a
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-16
+  group: openshift-4.16
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 904d392d08aaae067da5ffccd5d60c8cb2181d04
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-16
+  group: openshift-4.16
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 467d9beb454e47675f6c6c9fb6ac558f86a8efdf
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-16
+  group: openshift-4.16
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 0265a473ed4a8d2f7b2922e4366c6ccad2ebb19c
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-16
+  group: openshift-4.16
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 86d0798cc3464a2948e45c8604681771614d3e94
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-16
+  group: openshift-4.16
+  image: ose-frr
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: f4e63120828ff6d6a3640c961f14739717a951f5
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.16-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-16
+  group: openshift-4.16
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 31fa31c857046950781a21b0ec9a31399b6fa275
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-16
+  group: openshift-4.16
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.16-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: ce6ede9bf8725b02f3b8bc87b34af700b2b97b18
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-17
+  group: openshift-4.17
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: c366bf5da472effcb42b6c36b3e1ea13d55e1ff1
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-17
+  group: openshift-4.17
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 5d294fa76ae2931c45e3f4b3ae62228584ae2596
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-17
+  group: openshift-4.17
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 1f20ed09000b597fcbd629930b818a8815cba579
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-17
+  group: openshift-4.17
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 4fe9a315c228222d9b7fe5b2c5ef0991881ae6cb
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-17
+  group: openshift-4.17
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: cf0f5da71469b66776df8d1c67da4473b50ac0cd
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-17
+  group: openshift-4.17
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: deaf419c46bec0369abec9d67cc50d5f191fb1b3
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-17
+  group: openshift-4.17
+  image: ose-frr
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: ff75397c9155d8533c4898454027015eb7439cdb
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.17-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-17
+  group: openshift-4.17
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 9019a42389452838fc6686ab155abf1fec2066e6
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-17
+  group: openshift-4.17
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.17-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 8d655e69235594b099822c3e17a985baafb71b6c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-18
+  group: openshift-4.18
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 63599de6739d78046d7c3d1984a1b703ec7eb293
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-18
+  group: openshift-4.18
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: df0a8ba7b9b828c8964da110d7f13f6e63298c90
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-18
+  group: openshift-4.18
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: a1b1dc32c6f7aac827def2dd62ecc4d105b9b5b3
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-18
+  group: openshift-4.18
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: aba50e8a5c90dd9a69f9a2a3b3a44c4c83545579
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-18
+  group: openshift-4.18
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 086ff3161fedad6a53993ef2c361fc7a602bbae9
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-18
+  group: openshift-4.18
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 816b4115e7f85ea74bdb71ae8361ff5438fcc763
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-18
+  group: openshift-4.18
+  image: ose-frr
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 85064b9a1e89bd6e4d439370d3c6a3a6917d05cc
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.18-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-18
+  group: openshift-4.18
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: d03f2b3af9f716d209d3e397cf05bfd864fc11fd
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-18
+  group: openshift-4.18
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.18-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: fdb9c22ca1206318077cbe20e5fd8941f8714fbf
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-19
+  group: openshift-4.19
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: f42a089456837d9c0a251cbf281be40078c05e1f
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-19
+  group: openshift-4.19
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: a71f063eb94824befd452befd01c4ba470c18bdb
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-19
+  group: openshift-4.19
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: ca7f88b3f32b7ba5317ffe81555bb62c55cb69fb
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-19
+  group: openshift-4.19
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 09d2b4323c8a066602919baeb873f11a57bac62f
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-19
+  group: openshift-4.19
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 9371cb5a6c2a5b56945a17d424160027d465b728
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-19
+  group: openshift-4.19
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: cfde13e6bf5af8c5ad7c05fca009db35b8cb4d3e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-19
+  group: openshift-4.19
+  image: ose-frr
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 6f151a10d2c86dc0bec7bd0b787fc22cd30eeb06
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.19-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-19
+  group: openshift-4.19
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 0e86b150964077954a4eb0485a9c41bcc3ac69e7
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-19
+  group: openshift-4.19
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.19-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 1ebfdf1516df5ae82cf3b7c39eda13603a41ed55
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-20
+  group: openshift-4.20
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: d3578df78286e4cde1099cadc7297110ad880887
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-20
+  group: openshift-4.20
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: a12abc60c0cdbf0750cec1611e0bb8e51d351774
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-20
+  group: openshift-4.20
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 3fcdc370ae58f96c0ac8b59058a04af7d006342d
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-20
+  group: openshift-4.20
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 6d2e320b622dd68686073f215739981b7086d17b
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-20
+  group: openshift-4.20
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 160d95d1cc49505b7b19597035361600909febe5
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-20
+  group: openshift-4.20
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 6cd2910d93a1fc021f400e8feb52a8185c2962c0
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-20
+  group: openshift-4.20
+  image: ose-frr
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 253c10cec528e49359f71f702af642c2f338ea01
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.20-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-20
+  group: openshift-4.20
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: 1542ea0c75251b863a484b4aad9dfd5463cd0f9e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-20
+  group: openshift-4.20
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.20-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: c5c30893b909f7c78eb5c4467800efbc2045369a
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-21
+  group: openshift-4.21
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 078503b36df0373ddfd5f6093c550a16bd7e9652
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-21
+  group: openshift-4.21
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: a31e651b6335fba2b17c89522d61e8ef9b36a952
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-21
+  group: openshift-4.21
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: a7a674aae126eab104b622da7cc69ddcae58da4b
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-21
+  group: openshift-4.21
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 3a453d09a044dec0116cf9b24cfcefdf9ade80b8
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-21
+  group: openshift-4.21
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 2e0bf3b55c4a0aa915a8a1d5bb34c216fdd4e9ce
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-21
+  group: openshift-4.21
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: cf6308cc802800716afd2c95be7bea6431760824
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            gpgcheck: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-21
+  group: openshift-4.21
+  image: ose-frr
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: bf63e6fb26395b7e8dc0311b2c619c3ee89c461a
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.21-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-21
+  group: openshift-4.21
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: d8b7cc2b9ced7167503f09bac58d76009510be7e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_6:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-21
+  group: openshift-4.21
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.21-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 253632073c3adb3a05f6bbf50bd24f1f52304951
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-22
+  group: openshift-4.22
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 69a72bc60576176dd3069626e0f25884d784fa9f
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-22
+  group: openshift-4.22
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: eb41a0263d39e642cd8d0849900b87f8f9e2a84e
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-22
+  group: openshift-4.22
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 2741db5a56bcc760ac530b3b3812b8be800097bd
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-22
+  group: openshift-4.22
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 1e6c91a6e5d5079efaeb58c0ee10bac814f9419c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-22
+  group: openshift-4.22
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 2ea623c2a3990b04b1f02ecdf313efa7a83b0554
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-22
+  group: openshift-4.22
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 5c506ffd0ea8fa7dc893dd4836ad01fbe88722e6
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-22
+  group: openshift-4.22
+  image: ose-frr
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: 8abed9eea72c86512c241dccd42d5c100f2c3607
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-4.22-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-22
+  group: openshift-4.22
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: f9fbc4a0af8dfe3457775229bd6c69cb3608fed9
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-22
+  group: openshift-4.22
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.22-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 69c5074553d5ce76b9da08ec3fab060e1cf23d05
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-4-23
+  group: openshift-4.23
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: b91b858e18dd18a3da1d817013bb37fe8933b53c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-4-23
+  group: openshift-4.23
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: ab423bfba03b61e8a8aa1634913938f2e8294570
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-4-23
+  group: openshift-4.23
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 3396b0cb0ae983aeb39d4b6b11f6a17f7da0d875
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-4-23
+  group: openshift-4.23
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: 501ba3fad33c43b9f04175eb9cf1a06b4ba5cb0c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-console-4-23
+  group: openshift-4.23
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: ea6eb5d3035c23276e5ec37f33dad79791d360e8
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-4-23
+  group: openshift-4.23
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: f0746204fb4781f44ed5aa3586afad8165b98ccf
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-4-23
+  group: openshift-4.23
+  image: ose-frr
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: b3aa78365fe32bc7b0a67e6d92efb52721706e15
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhocp-4.23-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-4-23
+  group: openshift-4.23
+  image: ose-must-gather
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: ca85f365beb2ae3ba01e42c1be4e51b45cbb736c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+            gpgcheck: '0'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-4-23
+  group: openshift-4.23
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-4.23-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: 78a0f4ed53945a1aa47027cbb9830b7b4db84252
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
+- name: task-bundle-test-base-nodejs-rhel9-5-0
+  group: openshift-5.0
+  image: openshift-base-nodejs.rhel9
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-base-nodejs.rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: dcb13afef1e0934cef50aa73c3572fe227d4bf1b
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-base-rhel9-5-0
+  group: openshift-5.0
+  image: openshift-base-rhel9
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-base-rhel9
+    url: https://github.com/openshift-priv/ocp-build-data
+    verified-commit: 10577fb78c461a1bef44c7420f6652827dfa5881
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-enterprise-base-rhel9-5-0
+  group: openshift-5.0
+  image: openshift-enterprise-base-rhel9
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-base-rhel9
+    url: https://github.com/openshift-priv/images
+    verified-commit: 03e6aa03f8919a69c46e65996d3a1b726398ede5
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-cli-5-0
+  group: openshift-5.0
+  image: openshift-enterprise-cli
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-cli
+    url: https://github.com/openshift-priv/oc
+    verified-commit: ca8d969bfafc0c00ff152681dc54c3b5bbf0356f
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: true
+- name: task-bundle-test-console-5-0
+  group: openshift-5.0
+  image: openshift-enterprise-console
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-console
+    url: https://github.com/openshift-priv/console
+    verified-commit: 678b7da0a4bc592f2237708fcdf09525299b8549
+  params:
+    build-platforms:
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: yarn
+      path: frontend
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-hyperkube-5-0
+  group: openshift-5.0
+  image: openshift-enterprise-hyperkube
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-hyperkube
+    url: https://github.com/openshift-priv/kubernetes
+    verified-commit: 82de386d2959bedadcac84a159178fcd97a65793
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-frr-5-0
+  group: openshift-5.0
+  image: ose-frr
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-ose-frr
+    url: https://github.com/openshift-priv/frr
+    verified-commit: dd75439ef23ea001233258d076a682147ddee822
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-aarch64-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-ppc64le-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-s390x-rpms:
+            module_hotfixes: '1'
+          rhocp-5.0-for-rhel-9-x86_64-rpms:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-must-gather-5-0
+  group: openshift-5.0
+  image: ose-must-gather
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-ose-must-gather
+    url: https://github.com/openshift-priv/must-gather
+    verified-commit: b5b6b094ccbf83dc7446e8733bd9dc4194d637c3
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/s390x
+    - linux/ppc64le
+    hermetic: 'true'
+    prefetch-input:
+    - type: rpm
+      path: .
+      options:
+        dnf:
+          rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+          rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
+            module_hotfixes: '1'
+  task-params:
+    prefetch-dependencies:
+      dev-package-managers: 'true'
+  enabled: false
+- name: task-bundle-test-ptp-must-gather-5-0
+  group: openshift-5.0
+  image: ptp-operator-must-gather
+  source:
+    revision: art-openshift-5.0-assembly-stream-dgk-ptp-operator-must-gather
+    url: https://github.com/openshift-priv/ptp-operator
+    verified-commit: bd893dca028b8940656fad00a6fe8d847c76c82c
+  params:
+    build-platforms:
+    - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    hermetic: 'true'
+  enabled: false
