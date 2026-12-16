@@ -1,77 +1,124 @@
 # Native task bundle tests
 
-The `task-bundle-test-cli-4-19` Component belongs to the existing
-`art-konflux-template` Application in `ocp-art-tenant`.
+Template pull requests run the ART AI helpers image testing matrix directly in
+Konflux. Each image/version has its own Component and PaC PipelineRun in the
+`art-konflux-template` Application, namespace `ocp-art-tenant`. Existing image,
+bundle, and FBC template pipelines remain enabled.
 
-Its Component source points to this repository so Pipelines as Code can reuse
-this repository's webhook and report the build on template pull requests. The
-PipelineRun explicitly clones `https://github.com/openshift-priv/oc` at
-`art-openshift-4.19-assembly-test-dgk-openshift-enterprise-cli` and builds
-the generated root `Dockerfile`. This ART-prepared branch contains the rebased
-Dockerfile, ART parent image references, and dependency configuration. No changes
-or webhook installation are required in the image repository.
+## Coverage and sources
+
+`config/task-bundle-tests/matrix.yaml` records the imported matrix, its upstream
+revision, build-data revisions, prepared source branches, supported platforms,
+and prefetch settings. The source is
+[ART AI helpers](https://gitlab.cee.redhat.com/hybrid-platforms/art/art-ai-helpers/-/blob/d8ca1479968c9b6a670986c176011446d9e920ae/plugins/buildvm-jenkins/skills/trigger-jobs-from-pr/config.yaml).
+
+| Coverage | Image/version entries |
+| --- | ---: |
+| OCP 4.12–4.23 and 5.0 | 119 |
+| Logging 6.5: vector | 1 |
+| OADP 1.5: three Velero plugins | 3 |
+| MTA 8.1: mta-cli | 1 |
+| Total | 124 |
+
+The configured platforms produce 429 architecture builds. CLI 4.19 builds
+x86_64, aarch64, ppc64le, and s390x into a multi-architecture image index.
+OCP 4.12/4.13 use their build-data x86_64-only Konflux configuration. PTP uses
+its image-specific architecture restrictions; MTA supports x86_64 and aarch64.
+Console retains its larger amd64/arm64 worker overrides.
+
+An ART-prepared branch contains the rebased root `Dockerfile`, parent image
+references, and dependency configuration. For example, CLI 4.19 uses
+`openshift-priv/oc`, branch
+`art-openshift-4.19-assembly-test-dgk-openshift-enterprise-cli`.
+All 124 branches and root Dockerfiles were verified when importing the matrix.
+`verified-commit` records that inspection; checkout resolves the configured
+branch at build time and records the actual commit in task results/provenance.
+When refreshing prepared branches, review the corresponding prefetch settings.
+
+Tests consume the parents already referenced by these Dockerfiles. They do not
+rebase sources or rebuild a parent dependency graph. RPM lockfiles, console Yarn
+and vector Cargo dependencies are prefetched where required. Vendored Go sources
+reuse their prepared dependencies; explicit layered-product Go prefetch settings
+are retained. The prepared kubevirt Velero plugin uses open network mode; the
+other prepared Dockerfiles use hermetic mode.
+
+## Native PR builds
+
+Component sources point to this template repository so PaC uses its existing
+webhook and reports checks on template PRs. Each PipelineRun explicitly clones
+its image source repository and branch. Image repositories need no new PRs,
+webhooks, or Konflux onboarding.
+
+All test outputs use the existing private repository
+`quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images`, with
+distinct `<test-name>-<template-PR-commit>` tags and five-day expiration.
+New Components set `spec.containerImage` explicitly and disable automatic image
+repository creation. The existing CLI bootstrap owns the shared ImageRepository.
+MintMaker remains disabled on test Components because the original template
+Component already manages repository dependency updates.
+
+`github-app-source-auth` runs after `init` as the existing `konflux-bot-0`.
+It mounts the existing `art-source-github-app` Secret, mints a repository-scoped
+installation token and creates a TaskRun-owned checkout Secret. Only the Secret
+name becomes a task result. Clone/prefetch mount it through the `git-auth`
+workspace. Other tasks use the Component's build service account. No new auth
+service accounts or RBAC are introduced; the app key and token are not PipelineRun
+parameters or results. See [source authentication](../custom-tasks/github-app-source-auth.md).
 
 ## Provisioning
 
-Apply the Component and private `art-konflux-template-images` ImageRepository once:
+Requirements: Python 3 with PyYAML, `oc`, and access to `ocp-art-tenant` on the
+intended Konflux cluster. The GitHub App Secret must already exist and its
+installation must cover all matrix source repositories.
 
 ```bash
-oc apply -f config/task-bundle-tests/cli-4.19.yaml
-oc wait -n ocp-art-tenant --for=jsonpath='{.spec.containerImage}' component/task-bundle-test-cli-4-19 --timeout=120s
-oc get serviceaccount build-pipeline-task-bundle-test-cli-4-19 -n ocp-art-tenant
-oc secrets link build-pipeline-task-bundle-test-cli-4-19 components-namespace-pull openshift-release-dev-pull-secret reg-redhat-art-bot-pull-secret reg-redhat-art-bot-pull-secret-brew -n ocp-art-tenant --for=pull,mount
+python3 scripts/render-task-bundle-tests.py --check
+python3 scripts/provision-task-bundle-tests.py
 ```
 
-The image controller provisions the private
-`quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images`
-repository and its registry credentials, then updates the Component output image.
-Build Service creates the component service account and links its image credentials.
-Link the shared pull credentials shown above for the prepared parent and builder
-images. No credential values are stored here. Test outputs use the distinct
-`task-bundle-test-cli-4-19-<template-PR-commit>` tag prefix.
+The provisioning script applies `config/task-bundle-tests/cli-4.19.yaml` and
+`matrix-components.yaml`, waits for Build Service to create the build service
+accounts, and patches their registry credential references. Strategic merge
+preserves existing references. It reads credential names from ImageRepository
+status and never fetches Secret objects or their contents.
 
-`configure-pac-no-mr` reuses the existing PaC registration without generating
-another onboarding PR. Mintmaker is disabled for this test Component because
-the existing template Component already manages updates for this repository.
+It also applies `repository-concurrency.yaml` as a merge patch to the existing
+PaC Repository: at most eight PipelineRuns execute concurrently across this
+repository, including the existing checks. Remaining runs queue in PaC.
+No pipeline triggers are disabled. The script only provisions resources;
+subsequent PR events start the native builds.
 
-## Pull request builds
+Do not apply `.tekton/task-bundle-test-*.yaml` manually for normal PR gating.
+PaC matches authorized pull requests targeting `main` and creates those runs.
 
-Commit `.tekton/task-bundle-test-cli-4-19.yaml` to a template pull request. PaC
-matches every authorized pull request targeting main and creates the native
-PipelineRun. Do not apply that file directly for normal PR gating.
+## Updating the matrix and task bundles
 
-The build uses the prepared branch's vendored dependencies with hermetic mode
-and the existing clone/build/scan task graph. It builds x86_64, aarch64, ppc64le,
-and s390x images and combines them into a multi-architecture image index.
-The prepared branch is resolved when cloning; its resolved commit is recorded in the task
-results and provenance. Output tags include the template PR commit and expire
-after five days. Source authentication uses a GitHub App installation token
-generated at runtime by `github-app-source-auth`.
+Edit `config/task-bundle-tests/matrix.yaml`, retaining the upstream matrix
+revision and supported architectures. Verify each prepared branch's Dockerfile,
+lockfiles and dependency requirements before changing its parameters. Then run:
 
-The `art-source-github-app` credential Secret must already exist in the tenant;
-see [GitHub App source authentication](../custom-tasks/github-app-source-auth.md)
-for its required keys. Only the authentication task mounts that Secret and runs
-as the existing `konflux-bot-0` service account. The clone and build tasks retain
-the component's build service account.
+```bash
+python3 scripts/render-task-bundle-tests.py
+python3 scripts/render-task-bundle-tests.py --check
+```
 
-The authentication task runs after `init`. It creates a unique, TaskRun-owned
-checkout Secret and returns only its name. The `git-auth` workspace references
-`$(tasks.generate-source-auth.results.secret-name)`, so clone and prefetch mount
-the generated credentials without the key or token appearing in PipelineRun
-parameters or results. Checkout waits for authentication to finish. No new RBAC
-or service accounts are required.
+The renderer copies the embedded pipeline from
+`.tekton/art-konflux-template-pull-request.yaml`, inserts source authentication,
+and renders the checked-in native PipelineRuns and additional Component manifests.
+It runs only during development; Konflux does not invoke it to orchestrate builds.
+The original template files remain in place for ART automation.
 
-The PipelineRun deliberately retains an embedded pipelineSpec to preserve the
-format consumed by ART automation. Keep matching bundle references synchronized
-between this test file and the original image template in every task bundle
-update PR. A change confined to the original template will not change the bundle
-versions exercised by this test.
+MintMaker's Tekton manager scans the rendered `.tekton` files too. Matching task
+bundle references must change together with the original image template. Rerun
+the renderer after changing the canonical template and commit its output in the
+same PR. `--check` detects drift without modifying files.
 
 ## Verification
 
-Confirm the build appears under the new Component, clones the prepared OCP 4.19
-CLI branch in openshift-priv/oc, completes the image build and checks, and pushes
-to `art-konflux-template-images` with the test-specific tag prefix. Once the check
-has run successfully, it can be selected as a required check in GitHub branch
-protection. This PR does not change branch protection or add an
-IntegrationTestScenario or ReleasePlan.
+Check that each PR check uses its expected source branch, completes its supported
+architecture builds, assembles the image index and publishes to the shared test
+repository. Watch PaC queue and tenant quota usage during the first full matrix
+run. A running or queued check is not a verified image build.
+
+Required checks in GitHub branch protection are configured separately. This
+change does not modify branch protection, IntegrationTestScenarios or ReleasePlans.
