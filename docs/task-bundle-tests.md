@@ -109,6 +109,14 @@ and renders the checked-in native PipelineRuns and additional Component manifest
 It runs only during development; Konflux does not invoke it to orchestrate builds.
 The original template files remain in place for ART automation.
 
+The repository `renovate.json` allows Tekton dependency updates daily between
+00:00 and 04:00 UTC, including updates to existing PR branches only within that
+window (`updateNotScheduled: false`). This explicitly overrides MintMaker's
+Saturday-only Tekton schedule. MintMaker's base checks run every four hours;
+the window permits a daily scheduled check rather than guaranteeing an exact
+execution time. See [MintMaker scheduling](https://konflux-ci.dev/docs/mintmaker/user/#scheduling)
+and [Renovate's daily preset](https://docs.renovatebot.com/presets-schedule/#scheduledaily).
+
 MintMaker's Tekton manager scans the rendered `.tekton` files too. Matching task
 bundle references must change together with the original image template. Rerun
 the renderer after changing the canonical template and commit its output in the
