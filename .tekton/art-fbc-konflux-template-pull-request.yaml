@@ -406,7 +406,7 @@ spec:
         - name: name
           value: validate-fbc
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-validate-fbc:0.4@sha256:33de1bcb8cde4e5f58c9d34a9e2374c85fd54506dad66e3e55fc8f9cf296402a
+          value: quay.io/konflux-ci/tekton-catalog/task-validate-fbc:0.4@sha256:3f907c4a956d36aaf2de783407a51759e9b62d045abe55f77679fcbb7a8e7665
         - name: kind
           value: task
         resolver: bundles
