@@ -87,6 +87,15 @@ accounts, and patches their registry credential references. Strategic merge
 preserves existing references. It reads credential names from ImageRepository
 status and never fetches Secret objects or their contents.
 
+The shared `art-konflux-template-images-image-push` credential is labelled
+`build.appstudio.openshift.io/common-secret: "true"` for automatic linking when
+future component build accounts are created in the tenant. The provisioning
+script explicitly links the existing enabled accounts through `secrets`.
+The matching pull-only credential stays in `imagePullSecrets` and is removed
+from task `secrets`, preventing it from overriding the push credential for the
+same registry repository. Other credential references are preserved. See
+[Konflux shared secrets](https://konflux-ci.dev/docs/building/secrets/creating-registry-pull-secrets/).
+
 Test PipelineRuns explicitly set `kueue.x-k8s.io/priority-class: build-priority-10`
 from the matrix defaults. This overrides the automatic PR build priority for
 future test runs. Existing queued or running PipelineRuns are not modified.

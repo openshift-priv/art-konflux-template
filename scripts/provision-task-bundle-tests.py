@@ -28,8 +28,13 @@ def main():
     credentials = image_repo["status"]["credentials"]
     push = credentials["push-secret"]
     pull = list(dict.fromkeys([credentials["pull-secret"], *defaults["pull-secrets"]]))
+    # A pull-only credential for the output repository can override its push credential.
+    # Keep that credential for Kubernetes image pulls, outside Tekton task credentials.
     patch = {
-        "secrets": [{"name": name} for name in [push, *pull]],
+        "secrets": [
+            {"name": credentials["pull-secret"], "$patch": "delete"},
+            *[{"name": name} for name in [push, *defaults["pull-secrets"]]],
+        ],
         "imagePullSecrets": [{"name": name} for name in pull],
     }
 
