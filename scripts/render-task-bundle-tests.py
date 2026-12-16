@@ -51,6 +51,7 @@ def pipeline_run(template, defaults, test):
     metadata.update(name=name, namespace=defaults["namespace"])
     metadata["labels"]["appstudio.openshift.io/component"] = name
     metadata["labels"]["appstudio.openshift.io/application"] = defaults["application"]
+    metadata["labels"]["kueue.x-k8s.io/priority-class"] = defaults["priority-class"]
     metadata["annotations"]["pipelinesascode.tekton.dev/task"] = "custom-tasks/github-app-source-auth.yaml"
     run.pop("status", None)
 

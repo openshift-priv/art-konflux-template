@@ -9,6 +9,7 @@ defaults:
   output-repository: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   app-secret-name: art-source-github-app
   auth-service-account: konflux-bot-0
+  priority-class: build-priority-10
   pull-secrets:
   - components-namespace-pull
   - openshift-release-dev-pull-secret

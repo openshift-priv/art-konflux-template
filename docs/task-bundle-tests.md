@@ -87,6 +87,10 @@ accounts, and patches their registry credential references. Strategic merge
 preserves existing references. It reads credential names from ImageRepository
 status and never fetches Secret objects or their contents.
 
+Test PipelineRuns explicitly set `kueue.x-k8s.io/priority-class: build-priority-10`
+from the matrix defaults. This overrides the automatic PR build priority for
+future test runs. Existing queued or running PipelineRuns are not modified.
+
 The PaC Repository and its concurrency configuration are unchanged. Existing
 cluster scheduling and quotas govern execution. No existing pipeline triggers
 are disabled. Subsequent PR events start the enabled native builds.
