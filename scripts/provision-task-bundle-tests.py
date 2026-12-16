@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Provision matrix Components and link credential references without reading Secrets."""
 
+import argparse
 import concurrent.futures
 import json
 import subprocess
@@ -18,24 +19,32 @@ def oc(*args):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--configure-concurrency",
+        action="store_true",
+        help="Also patch the PaC Repository; requires administrator permission",
+    )
+    args = parser.parse_args()
     matrix = yaml.safe_load((CONFIG / "matrix.yaml").read_text())
     defaults = matrix["defaults"]
     namespace = defaults["namespace"]
     print(oc("apply", "-f", str(CONFIG / "cli-4.19.yaml")), end="")
     print(oc("apply", "-f", str(CONFIG / "matrix-components.yaml")), end="")
-    print(
-        oc(
-            "patch",
-            "repository.pipelinesascode.tekton.dev",
-            "art-konflux-template",
-            "-n",
-            namespace,
-            "--type=merge",
-            "--patch-file",
-            str(CONFIG / "repository-concurrency.yaml"),
-        ),
-        end="",
-    )
+    if args.configure_concurrency:
+        print(
+            oc(
+                "patch",
+                "repository.pipelinesascode.tekton.dev",
+                "art-konflux-template",
+                "-n",
+                namespace,
+                "--type=merge",
+                "--patch-file",
+                str(CONFIG / "repository-concurrency.yaml"),
+            ),
+            end="",
+        )
     # Read the ImageRepository's credential names, never the Secret objects.
     image_repo = json.loads(oc("get", "imagerepository", "art-konflux-template-images", "-n", namespace, "-o", "json"))
     credentials = image_repo["status"]["credentials"]

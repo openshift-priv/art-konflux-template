@@ -82,9 +82,18 @@ accounts, and patches their registry credential references. Strategic merge
 preserves existing references. It reads credential names from ImageRepository
 status and never fetches Secret objects or their contents.
 
-It also applies `repository-concurrency.yaml` as a merge patch to the existing
-PaC Repository: at most eight PipelineRuns execute concurrently across this
-repository, including the existing checks. Remaining runs queue in PaC.
+An administrator can apply `repository-concurrency.yaml` as a merge patch to the
+existing PaC Repository to queue work at eight concurrent PipelineRuns, including
+the existing checks:
+
+```bash
+oc patch repository.pipelinesascode.tekton.dev art-konflux-template -n ocp-art-tenant --type=merge --patch-file config/task-bundle-tests/repository-concurrency.yaml
+```
+
+Alternatively, an administrator can provision with `--configure-concurrency`.
+This requires permission to patch PaC Repositories; the logged-in developer and
+the existing bot role do not have that permission. Until applied, existing cluster
+scheduling and quotas govern execution, without this additional eight-run cap.
 No pipeline triggers are disabled. The script only provisions resources;
 subsequent PR events start the native builds.
 
