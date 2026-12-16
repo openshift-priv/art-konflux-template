@@ -165,6 +165,8 @@ def render():
     outputs = {}
     components = []
     for test in matrix["tests"]:
+        if not test.get("enabled", False):
+            continue
         name = test["name"]
         pair = (test["group"], test["image"])
         if (
@@ -190,9 +192,6 @@ def render():
     if BOOTSTRAP_COMPONENT not in names:
         raise ValueError("The existing CLI 4.19 Component must remain in the matrix")
     outputs[CONFIG / "matrix-components.yaml"] = GENERATED + "---\n".join(dump(c) for c in components)
-    outputs[CONFIG / "repository-concurrency.yaml"] = GENERATED + dump(
-        {"spec": {"concurrency_limit": defaults["concurrency-limit"]}}
-    )
     return matrix, outputs
 
 
@@ -211,13 +210,16 @@ def main():
     expected = set(outputs)
     for path in (ROOT / ".tekton").glob("task-bundle-test-*.yaml"):
         if path not in expected:
-            stale.append(str(path.relative_to(ROOT)))
+            if not args.check and path.read_text().startswith(GENERATED):
+                path.unlink()
+            else:
+                stale.append(str(path.relative_to(ROOT)))
     if stale:
         raise SystemExit("Stale generated files; rerun scripts/render-task-bundle-tests.py:\n" + "\n".join(stale))
-    count = sum(len(t["params"]["build-platforms"]) for t in matrix["tests"])
+    enabled = [t for t in matrix["tests"] if t.get("enabled", False)]
+    count = sum(len(t["params"]["build-platforms"]) for t in enabled)
     print(
-        f"{'Checked' if args.check else 'Rendered'} {len(matrix['tests'])} native PipelineRuns "
-        f"({count} architecture builds)."
+        f"{'Checked' if args.check else 'Rendered'} {len(enabled)} native PipelineRuns ({count} architecture builds)."
     )
 
 

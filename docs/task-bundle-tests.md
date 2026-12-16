@@ -1,6 +1,6 @@
 # Native task bundle tests
 
-Template pull requests run the ART AI helpers image testing matrix directly in
+Template pull requests run one image per ART AI helpers matrix group directly in
 Konflux. Each image/version has its own Component and PaC PipelineRun in the
 `art-konflux-template` Application, namespace `ocp-art-tenant`. Existing image,
 bundle, and FBC template pipelines remain enabled.
@@ -20,7 +20,10 @@ and prefetch settings. The source is
 | MTA 8.1: mta-cli | 1 |
 | Total | 124 |
 
-The configured platforms produce 429 architecture builds. CLI 4.19 builds
+The full 124-entry catalog is retained as a reference. Only entries marked
+`enabled: true` are rendered and provisioned: CLI for each of 13 OCP versions,
+Vector for Logging 6.5, the hypershift Velero plugin for OADP 1.5, and MTA CLI
+for MTA 8.1. These 16 tests produce 56 architecture builds. CLI 4.19 builds
 x86_64, aarch64, ppc64le, and s390x into a multi-architecture image index.
 OCP 4.12/4.13 use their build-data x86_64-only Konflux configuration. PTP uses
 its image-specific architecture restrictions; MTA supports x86_64 and aarch64.
@@ -82,27 +85,16 @@ accounts, and patches their registry credential references. Strategic merge
 preserves existing references. It reads credential names from ImageRepository
 status and never fetches Secret objects or their contents.
 
-An administrator can apply `repository-concurrency.yaml` as a merge patch to the
-existing PaC Repository to queue work at eight concurrent PipelineRuns, including
-the existing checks:
-
-```bash
-oc patch repository.pipelinesascode.tekton.dev art-konflux-template -n ocp-art-tenant --type=merge --patch-file config/task-bundle-tests/repository-concurrency.yaml
-```
-
-Alternatively, an administrator can provision with `--configure-concurrency`.
-This requires permission to patch PaC Repositories; the logged-in developer and
-the existing bot role do not have that permission. Until applied, existing cluster
-scheduling and quotas govern execution, without this additional eight-run cap.
-No pipeline triggers are disabled. The script only provisions resources;
-subsequent PR events start the native builds.
+The PaC Repository and its concurrency configuration are unchanged. Existing
+cluster scheduling and quotas govern execution. No existing pipeline triggers
+are disabled. Subsequent PR events start the enabled native builds.
 
 Do not apply `.tekton/task-bundle-test-*.yaml` manually for normal PR gating.
 PaC matches authorized pull requests targeting `main` and creates those runs.
 
 ## Updating the matrix and task bundles
 
-Edit `config/task-bundle-tests/matrix.yaml`, retaining the upstream matrix
+Enable or disable entries with `enabled` in `config/task-bundle-tests/matrix.yaml`, retaining the upstream matrix
 revision and supported architectures. Verify each prepared branch's Dockerfile,
 lockfiles and dependency requirements before changing its parameters. Then run:
 
