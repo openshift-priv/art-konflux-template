@@ -36,9 +36,9 @@ tests:
   group: logging-6.5
   image: vector
   source:
-    revision: art-logging-6.5-assembly-test-dgk-vector
+    revision: art-logging-6.5-assembly-stream-dgk-vector
     url: https://github.com/openshift-priv/vector
-    verified-commit: dbdf976d58380411aa72aa0b752d424acf9b887d
+    verified-commit: 54eecb718214a1c850e3d87d6a6b021cec670df1
   params:
     build-platforms:
     - linux/x86_64
@@ -59,9 +59,9 @@ tests:
   group: mta-8.1
   image: mta-cli
   source:
-    revision: art-mta-8.1-assembly-test-dgk-mta-cli
+    revision: art-mta-8.1-assembly-stream-dgk-mta-cli
     url: https://github.com/openshift-priv/migtools-mta-kantra
-    verified-commit: dc454b99e3055d21bd9a286cb55d53b1d5c8f978
+    verified-commit: 34c556141e54b1ce7d89522b9545bdb105e4f766
   params:
     build-platforms:
     - linux/x86_64
@@ -80,9 +80,9 @@ tests:
   group: oadp-1.5
   image: oadp-hypershift-velero-plugin
   source:
-    revision: art-oadp-1.5-assembly-test-dgk-oadp-hypershift-velero-plugin
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-hypershift-velero-plugin
     url: https://github.com/openshift-priv/hypershift-oadp-plugin
-    verified-commit: 25cc85c8ca9c6d405fe0d94281691d9ead2d8ae4
+    verified-commit: ef04de06259f65605478686db640143f61dfcde2
   params:
     build-platforms:
     - linux/x86_64
@@ -103,9 +103,9 @@ tests:
   group: oadp-1.5
   image: oadp-kubevirt-velero-plugin
   source:
-    revision: art-oadp-1.5-assembly-test-dgk-oadp-kubevirt-velero-plugin
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-kubevirt-velero-plugin
     url: https://github.com/openshift-priv/kubevirt-velero-plugin
-    verified-commit: f817e21c26a424ed4cdab1fb7ad00fa9f1dbd276
+    verified-commit: 3d90fd88b19436b1882701d45440362dd5e23717
   params:
     build-platforms:
     - linux/x86_64
@@ -121,9 +121,9 @@ tests:
   group: oadp-1.5
   image: oadp-velero-plugin-for-aws
   source:
-    revision: art-oadp-1.5-assembly-test-dgk-oadp-velero-plugin-for-aws
+    revision: art-oadp-1.5-assembly-stream-dgk-oadp-velero-plugin-for-aws
     url: https://github.com/openshift-priv/velero-plugin-for-aws
-    verified-commit: abe9b47c2018a579b01b471fc3fbb120eac3e984
+    verified-commit: c17e8e01cc8a1cdf5b6178c8a40938a1fc20c4e0
   params:
     build-platforms:
     - linux/x86_64
@@ -144,9 +144,9 @@ tests:
   group: openshift-4.12
   image: openshift-base-nodejs
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-base-nodejs
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-base-nodejs
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 2c1f69fc1bd4d56d4a2ca8057f5ddf69a88ec09d
+    verified-commit: 6b41f3c1208247a8f4f491ac5ceabfa0bc8e0a56
   params:
     build-platforms:
     - linux/x86_64
@@ -168,9 +168,9 @@ tests:
   group: openshift-4.12
   image: openshift-base-rhel8
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-base-rhel8
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-base-rhel8
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 2119bb3d1c0aef4ae7433d7f44dbdc5d186a798f
+    verified-commit: 765845186232579c82379c9c9267fd6be41cb2ee
   params:
     build-platforms:
     - linux/x86_64
@@ -192,9 +192,9 @@ tests:
   group: openshift-4.12
   image: openshift-enterprise-base
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-enterprise-base
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-base
     url: https://github.com/openshift-priv/images
-    verified-commit: 75980a13ba7e9faf3249f66657fa8366d2acaec5
+    verified-commit: 6abcfb4c7cf00563e4c5519d7c477e983db6eab0
   params:
     build-platforms:
     - linux/x86_64
@@ -214,9 +214,9 @@ tests:
   group: openshift-4.12
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 67c00fa1fd3a672a5d03cba8613bd82aef28b331
+    verified-commit: 14d15588e666b1eb0db913992d03a919d85870d5
   params:
     build-platforms:
     - linux/x86_64
@@ -226,9 +226,9 @@ tests:
   group: openshift-4.12
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 6d8d6ff89a0d2680ec756af28dc69743aa033ee8
+    verified-commit: 07ed71503c1abd2a09c6ff04941a716b286a1498
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -244,9 +244,9 @@ tests:
   group: openshift-4.12
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.12-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 6fe038a02aa6f56aa0d8e1667109dcb76e7d5e60
+    verified-commit: 1c7bdefe527cbfddd73cb96e2def9a0a10ea1158
   params:
     build-platforms:
     - linux/x86_64
@@ -266,9 +266,9 @@ tests:
   group: openshift-4.12
   image: ose-frr
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.12-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 5a81708ad6915f75e7555ea14369a3484fc93bc6
+    verified-commit: 4fa2e3bfc0b76493fef784153275ac7f86680c92
   params:
     build-platforms:
     - linux/x86_64
@@ -290,9 +290,9 @@ tests:
   group: openshift-4.12
   image: ose-must-gather
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.12-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 03973e416abd791a698c3f21d10077dd723e20c8
+    verified-commit: 1ade69454b61815c35c33b7db86430f69cb41771
   params:
     build-platforms:
     - linux/x86_64
@@ -312,9 +312,9 @@ tests:
   group: openshift-4.12
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.12-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.12-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: cc7072e5db438e6203a9d26262f7ca43019ddc56
+    verified-commit: 369fcde1f72a9003d244aacf5b84d8e00b2140cd
   params:
     build-platforms:
     - linux/x86_64
@@ -324,9 +324,9 @@ tests:
   group: openshift-4.13
   image: openshift-base-nodejs
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-base-nodejs
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-base-nodejs
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 81de81db0df4f7c59cb5996675bca89c18a76f0e
+    verified-commit: 9eb0f7f78a55c2ed405fff433338ae0874fbaac3
   params:
     build-platforms:
     - linux/x86_64
@@ -346,9 +346,9 @@ tests:
   group: openshift-4.13
   image: openshift-base-rhel8
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-base-rhel8
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-base-rhel8
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 9f7c86efff4d2f4f13e3b1a5879dd70e17c8c4ca
+    verified-commit: eb56f42541f6addf0bb8f03c70c4f312ffe6aea2
   params:
     build-platforms:
     - linux/x86_64
@@ -368,9 +368,9 @@ tests:
   group: openshift-4.13
   image: openshift-enterprise-base
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-enterprise-base
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-base
     url: https://github.com/openshift-priv/images
-    verified-commit: cbae89c814c283291f1d2d996d25140263ac892a
+    verified-commit: e2ac3337d914a711055be187b8b2fa5d54271ef8
   params:
     build-platforms:
     - linux/x86_64
@@ -390,9 +390,9 @@ tests:
   group: openshift-4.13
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: d4517828f1ff34cf71f29d4b8cb0b2f75ed3d75e
+    verified-commit: 490bd47f379d442ffa4f7ee7819c460ee55ea1cc
   params:
     build-platforms:
     - linux/x86_64
@@ -402,9 +402,9 @@ tests:
   group: openshift-4.13
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 0bea60f7d08303a3dc69e4dcc9bf115b7c2ad28b
+    verified-commit: e520e179cf030eb0326424b4d28a838ed1689edf
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -420,9 +420,9 @@ tests:
   group: openshift-4.13
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 137e169caf26954ad3660cf7e05b52faa2e73a40
+    verified-commit: f47b87316a3deb45d7c9180b200bf0264b44ca76
   params:
     build-platforms:
     - linux/x86_64
@@ -442,9 +442,9 @@ tests:
   group: openshift-4.13
   image: ose-frr
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.13-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 5636dce1cc79efe036bf17a16cd8845a9b043c12
+    verified-commit: 9dc03147b7a31cc375c658d2760a9afa02b272b1
   params:
     build-platforms:
     - linux/x86_64
@@ -466,9 +466,9 @@ tests:
   group: openshift-4.13
   image: ose-must-gather
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.13-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 7a629658acf16901d0cfa48b9325cb73a41898ef
+    verified-commit: 95702df4ed0e79d599fef47962a6f7c93a16903f
   params:
     build-platforms:
     - linux/x86_64
@@ -488,9 +488,9 @@ tests:
   group: openshift-4.13
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.13-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.13-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: beb5dc216ca9d37fe28b1eb29f5fafabe5e4d894
+    verified-commit: b150e6469dd3c2d08748cd36420cd67525cdf00c
   params:
     build-platforms:
     - linux/x86_64
@@ -500,9 +500,9 @@ tests:
   group: openshift-4.14
   image: openshift-base-nodejs
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-base-nodejs
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-nodejs
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 5dbf701ff2518cc0897f2750e602ad5640c220e8
+    verified-commit: 00c534e5404438eb7c89f51d0d50e4f0a4658429
   params:
     build-platforms:
     - linux/x86_64
@@ -531,9 +531,9 @@ tests:
   group: openshift-4.14
   image: openshift-base-rhel8
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-base-rhel8
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-rhel8
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 130eff9466e7a9e5d0410c8e872e8501a734f32a
+    verified-commit: 79f7f7b11bf29ac4d474e5d3b1ab51963d712ad8
   params:
     build-platforms:
     - linux/x86_64
@@ -562,9 +562,9 @@ tests:
   group: openshift-4.14
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 4249150eab1b995bc00c96f13c8c01a8e227339c
+    verified-commit: b01075c3cc1d78e7668b20200905b57387c6caa9
   params:
     build-platforms:
     - linux/x86_64
@@ -609,9 +609,9 @@ tests:
   group: openshift-4.14
   image: openshift-enterprise-base
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-enterprise-base
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-base
     url: https://github.com/openshift-priv/images
-    verified-commit: 6c58212a66fa1c8fb90e9676249ffbf9ea495a80
+    verified-commit: 7459aaf1c32e5554dfe791f59734c4a18605741e
   params:
     build-platforms:
     - linux/x86_64
@@ -640,9 +640,9 @@ tests:
   group: openshift-4.14
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 3fdec9c0f6c20f5a34856eb79d335f578368e94e
+    verified-commit: 0d1f3e082a45b71e2935d0c34fd7d9e7fc23a448
   params:
     build-platforms:
     - linux/x86_64
@@ -655,9 +655,9 @@ tests:
   group: openshift-4.14
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 4a3da04d38126fb0ed04416a8227e8086fc75d68
+    verified-commit: c42153503d833b87a5cd89ac270e0275b50d9ffc
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -676,9 +676,9 @@ tests:
   group: openshift-4.14
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.14-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: ff296ebcaed87e54ba4f045820e5c4c3e28d0812
+    verified-commit: a84710bc556feaf7c4010238428488d20bd13fa7
   params:
     build-platforms:
     - linux/x86_64
@@ -715,9 +715,9 @@ tests:
   group: openshift-4.14
   image: ose-frr
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.14-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: e3ca25d7d86d4e6771beb6f55075ddb2be675810
+    verified-commit: b0ac2e45a7c668ee6b223fb1d70f982a89ba1565
   params:
     build-platforms:
     - linux/x86_64
@@ -762,9 +762,9 @@ tests:
   group: openshift-4.14
   image: ose-must-gather
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.14-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 8375a9925cf7b32045b799beef6d5af8f6050258
+    verified-commit: c52860446004242ef788a2bc24ff8e98ea3ff954
   params:
     build-platforms:
     - linux/x86_64
@@ -793,9 +793,9 @@ tests:
   group: openshift-4.14
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.14-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.14-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: ebe24c32f4edab60c5f372e7cc2fbcaa9575e6ec
+    verified-commit: 3949f1ac04d87fe412a2cb99978ae3d6f02974ce
   params:
     build-platforms:
     - linux/x86_64
@@ -807,9 +807,9 @@ tests:
   group: openshift-4.15
   image: openshift-base-nodejs
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-base-nodejs
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-nodejs
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 25d4775b2d1a5196a62953a4be58cbec322cdca1
+    verified-commit: 066f6f36df0180f3600291f4177571f8694bf11f
   params:
     build-platforms:
     - linux/x86_64
@@ -838,9 +838,9 @@ tests:
   group: openshift-4.15
   image: openshift-base-rhel8
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-base-rhel8
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-rhel8
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 0f849881a3869f12de8d2f9529eabff8bdb926e0
+    verified-commit: e2b6b7abaaff72920a70bfad18a30bbbacaafed5
   params:
     build-platforms:
     - linux/x86_64
@@ -869,9 +869,9 @@ tests:
   group: openshift-4.15
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: e1dd7433f414827206aa0289a886052f2ae94ccb
+    verified-commit: a37454b630a19b4749bc5782bf6be306c172a1bf
   params:
     build-platforms:
     - linux/x86_64
@@ -916,9 +916,9 @@ tests:
   group: openshift-4.15
   image: openshift-enterprise-base
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-enterprise-base
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-base
     url: https://github.com/openshift-priv/images
-    verified-commit: 9f52462839c13da4b0f2a3bc861d3b0e774cbd81
+    verified-commit: 29a082c7dd7056a4b0ca9d9d65624248f376f32e
   params:
     build-platforms:
     - linux/x86_64
@@ -947,9 +947,9 @@ tests:
   group: openshift-4.15
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 9cb903f48dcbf1e1046c76078f568f976b76068a
+    verified-commit: 26de623472162b1e16f323f2dee437c2a6af683b
   params:
     build-platforms:
     - linux/x86_64
@@ -962,9 +962,9 @@ tests:
   group: openshift-4.15
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 6aebd09db8e70ba4031a3154f3c0a6e6025dd829
+    verified-commit: f9966372f53225c16e8dc83fe038f210febf5389
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -983,9 +983,9 @@ tests:
   group: openshift-4.15
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.15-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 9abe0ea8070b221d61cd10a64fd58f1e7ef5919d
+    verified-commit: e67500dafebf38e0b5d22db67543fd926d5c6638
   params:
     build-platforms:
     - linux/x86_64
@@ -1022,9 +1022,9 @@ tests:
   group: openshift-4.15
   image: ose-frr
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.15-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 54f4c315ae61489ddf47c81e317b082c88663010
+    verified-commit: 2cbc594a8c72d6f846f8e6023d9573cc26124902
   params:
     build-platforms:
     - linux/x86_64
@@ -1069,9 +1069,9 @@ tests:
   group: openshift-4.15
   image: ose-must-gather
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.15-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: ebbb61a761e8c80d2a87c35e430be7cf72a86b65
+    verified-commit: a4f7f0e07ba1efec4fce9ffaa01573dc4a3ce2b6
   params:
     build-platforms:
     - linux/x86_64
@@ -1100,9 +1100,9 @@ tests:
   group: openshift-4.15
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.15-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.15-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: 4fb0006a2a0c3631a7cabed756e0477af62bda4c
+    verified-commit: 4f1f9496502f2a9746dbe977adaa81ad2ed95ae8
   params:
     build-platforms:
     - linux/x86_64
@@ -1114,9 +1114,9 @@ tests:
   group: openshift-4.16
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 7ff73ae9f366c996cb13f6d9dddb6af3dcd386e9
+    verified-commit: 9f6fb6bcab82cc51bbb47abe7121b312a79b1c08
   params:
     build-platforms:
     - linux/x86_64
@@ -1153,9 +1153,9 @@ tests:
   group: openshift-4.16
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 47728da9c6f962fb9948bfdd2485f62488048fff
+    verified-commit: 06573b0819cf9531a7f15ad51e101fcaf383fb0a
   params:
     build-platforms:
     - linux/x86_64
@@ -1200,9 +1200,9 @@ tests:
   group: openshift-4.16
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 353a476bedb1395a568ba745f060e68c422780c7
+    verified-commit: 904d392d08aaae067da5ffccd5d60c8cb2181d04
   params:
     build-platforms:
     - linux/x86_64
@@ -1239,9 +1239,9 @@ tests:
   group: openshift-4.16
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 88478fa4b81c73ad9bf29141b3e904af7253b6fc
+    verified-commit: 467d9beb454e47675f6c6c9fb6ac558f86a8efdf
   params:
     build-platforms:
     - linux/x86_64
@@ -1254,9 +1254,9 @@ tests:
   group: openshift-4.16
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: abb5045e6489620a06c2e1a37de7e79d37acd527
+    verified-commit: 0265a473ed4a8d2f7b2922e4366c6ccad2ebb19c
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -1275,9 +1275,9 @@ tests:
   group: openshift-4.16
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.16-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 889ea4ddc95cd57fbf5d5a6208823deeefa8d741
+    verified-commit: 86d0798cc3464a2948e45c8604681771614d3e94
   params:
     build-platforms:
     - linux/x86_64
@@ -1314,9 +1314,9 @@ tests:
   group: openshift-4.16
   image: ose-frr
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.16-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 41949fcb8d22919db450fc7b8b13607399549e9b
+    verified-commit: f4e63120828ff6d6a3640c961f14739717a951f5
   params:
     build-platforms:
     - linux/x86_64
@@ -1361,9 +1361,9 @@ tests:
   group: openshift-4.16
   image: ose-must-gather
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.16-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: f260226132861de55c5b1e14e2e852335beadd4b
+    verified-commit: 31fa31c857046950781a21b0ec9a31399b6fa275
   params:
     build-platforms:
     - linux/x86_64
@@ -1400,9 +1400,9 @@ tests:
   group: openshift-4.16
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.16-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.16-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: c75e2f6f4cd8b55b8d87bf5154b376e55c0193a5
+    verified-commit: ce6ede9bf8725b02f3b8bc87b34af700b2b97b18
   params:
     build-platforms:
     - linux/x86_64
@@ -1414,9 +1414,9 @@ tests:
   group: openshift-4.17
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: a280f343aad5937babd9abe670fe64182cf65c5b
+    verified-commit: c366bf5da472effcb42b6c36b3e1ea13d55e1ff1
   params:
     build-platforms:
     - linux/x86_64
@@ -1453,9 +1453,9 @@ tests:
   group: openshift-4.17
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: a9055f4cdb3d52287cc97db93295252678903ca1
+    verified-commit: 5d294fa76ae2931c45e3f4b3ae62228584ae2596
   params:
     build-platforms:
     - linux/x86_64
@@ -1500,9 +1500,9 @@ tests:
   group: openshift-4.17
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 567ad345430787cef1830df054228edc6c77f7f6
+    verified-commit: 1f20ed09000b597fcbd629930b818a8815cba579
   params:
     build-platforms:
     - linux/x86_64
@@ -1539,9 +1539,9 @@ tests:
   group: openshift-4.17
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: b670257e3bcffe1de6764ce06732e9e9e95e9492
+    verified-commit: 4fe9a315c228222d9b7fe5b2c5ef0991881ae6cb
   params:
     build-platforms:
     - linux/x86_64
@@ -1554,9 +1554,9 @@ tests:
   group: openshift-4.17
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 13a2e5bc74af715fa470267def637567ace241dc
+    verified-commit: cf0f5da71469b66776df8d1c67da4473b50ac0cd
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -1575,9 +1575,9 @@ tests:
   group: openshift-4.17
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.17-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 95cf54c1c74c6a9483351bf05eefae50f78a5263
+    verified-commit: deaf419c46bec0369abec9d67cc50d5f191fb1b3
   params:
     build-platforms:
     - linux/x86_64
@@ -1614,9 +1614,9 @@ tests:
   group: openshift-4.17
   image: ose-frr
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.17-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 4e5120a0a5606cc552baefc9b1943a41ade61121
+    verified-commit: ff75397c9155d8533c4898454027015eb7439cdb
   params:
     build-platforms:
     - linux/x86_64
@@ -1661,9 +1661,9 @@ tests:
   group: openshift-4.17
   image: ose-must-gather
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.17-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 6c14219e6405148cb27471a443cf5e309928c8a9
+    verified-commit: 9019a42389452838fc6686ab155abf1fec2066e6
   params:
     build-platforms:
     - linux/x86_64
@@ -1700,9 +1700,9 @@ tests:
   group: openshift-4.17
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.17-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.17-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: 285b49212057a01e7c6485c186c6ec802b8e059f
+    verified-commit: 8d655e69235594b099822c3e17a985baafb71b6c
   params:
     build-platforms:
     - linux/x86_64
@@ -1714,9 +1714,9 @@ tests:
   group: openshift-4.18
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: f0d2b2cc6a5c4c34ecd2f53bf0be71dee580b338
+    verified-commit: 63599de6739d78046d7c3d1984a1b703ec7eb293
   params:
     build-platforms:
     - linux/x86_64
@@ -1753,9 +1753,9 @@ tests:
   group: openshift-4.18
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 0c8e588eedb1f0033fbe0c12158f5069a836d6af
+    verified-commit: df0a8ba7b9b828c8964da110d7f13f6e63298c90
   params:
     build-platforms:
     - linux/x86_64
@@ -1800,9 +1800,9 @@ tests:
   group: openshift-4.18
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: d6a94284c95bc562ed4984adf7aa4cdd42c57872
+    verified-commit: a1b1dc32c6f7aac827def2dd62ecc4d105b9b5b3
   params:
     build-platforms:
     - linux/x86_64
@@ -1839,9 +1839,9 @@ tests:
   group: openshift-4.18
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 81f96b17075d43287aa287108fcc64d61206d792
+    verified-commit: aba50e8a5c90dd9a69f9a2a3b3a44c4c83545579
   params:
     build-platforms:
     - linux/x86_64
@@ -1854,9 +1854,9 @@ tests:
   group: openshift-4.18
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: f2698902fdc5edddaac9495122c459681df8efa9
+    verified-commit: 086ff3161fedad6a53993ef2c361fc7a602bbae9
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -1875,9 +1875,9 @@ tests:
   group: openshift-4.18
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.18-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 3528ffe557db783883e7bae3dcd0658216f58594
+    verified-commit: 816b4115e7f85ea74bdb71ae8361ff5438fcc763
   params:
     build-platforms:
     - linux/x86_64
@@ -1914,9 +1914,9 @@ tests:
   group: openshift-4.18
   image: ose-frr
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.18-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 4d513397827fd36d7ea94edaf346d790581e3615
+    verified-commit: 85064b9a1e89bd6e4d439370d3c6a3a6917d05cc
   params:
     build-platforms:
     - linux/x86_64
@@ -1961,9 +1961,9 @@ tests:
   group: openshift-4.18
   image: ose-must-gather
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.18-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 2dbbd34cb33e3dcbf332277e3059986ea5485fba
+    verified-commit: d03f2b3af9f716d209d3e397cf05bfd864fc11fd
   params:
     build-platforms:
     - linux/x86_64
@@ -2000,9 +2000,9 @@ tests:
   group: openshift-4.18
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.18-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.18-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: 2e1298a27ccba50c84ecbf5cf82984b0cfd778a0
+    verified-commit: fdb9c22ca1206318077cbe20e5fd8941f8714fbf
   params:
     build-platforms:
     - linux/x86_64
@@ -2014,9 +2014,9 @@ tests:
   group: openshift-4.19
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 641d3fc755c1b4b4108bb23de8d114ba3a0e4ee8
+    verified-commit: f42a089456837d9c0a251cbf281be40078c05e1f
   params:
     build-platforms:
     - linux/x86_64
@@ -2053,9 +2053,9 @@ tests:
   group: openshift-4.19
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: a8905f54bc7b8e33792d841c1fd2d349d67e2893
+    verified-commit: a71f063eb94824befd452befd01c4ba470c18bdb
   params:
     build-platforms:
     - linux/x86_64
@@ -2100,9 +2100,9 @@ tests:
   group: openshift-4.19
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 63ab1f7acab61b34c90fda3994a3427cb5e250c4
+    verified-commit: ca7f88b3f32b7ba5317ffe81555bb62c55cb69fb
   params:
     build-platforms:
     - linux/x86_64
@@ -2139,9 +2139,9 @@ tests:
   group: openshift-4.19
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: b7ab75b3cf70c106b852927651696d4ec30687c2
+    verified-commit: 09d2b4323c8a066602919baeb873f11a57bac62f
   params:
     build-platforms:
     - linux/x86_64
@@ -2154,9 +2154,9 @@ tests:
   group: openshift-4.19
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 75b2ed060e36cbebcf539e8bc02a23e3d01e9a2e
+    verified-commit: 9371cb5a6c2a5b56945a17d424160027d465b728
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -2175,9 +2175,9 @@ tests:
   group: openshift-4.19
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 514503f16d254a69a85b99f5416599aaf4ca2a9c
+    verified-commit: cfde13e6bf5af8c5ad7c05fca009db35b8cb4d3e
   params:
     build-platforms:
     - linux/x86_64
@@ -2214,9 +2214,9 @@ tests:
   group: openshift-4.19
   image: ose-frr
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.19-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 68463e15f52b6205d3932b80c4de7e001c7b2c89
+    verified-commit: 6f151a10d2c86dc0bec7bd0b787fc22cd30eeb06
   params:
     build-platforms:
     - linux/x86_64
@@ -2261,9 +2261,9 @@ tests:
   group: openshift-4.19
   image: ose-must-gather
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.19-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: c1495f3e4eedd146e80f9ee5f222cf696e8f95a6
+    verified-commit: 0e86b150964077954a4eb0485a9c41bcc3ac69e7
   params:
     build-platforms:
     - linux/x86_64
@@ -2300,9 +2300,9 @@ tests:
   group: openshift-4.19
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.19-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.19-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: fb7507cf05fc1fe5170a1673501960ac449be85b
+    verified-commit: 1ebfdf1516df5ae82cf3b7c39eda13603a41ed55
   params:
     build-platforms:
     - linux/x86_64
@@ -2314,9 +2314,9 @@ tests:
   group: openshift-4.20
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 632e66881ca530058f74a925fbda80aead139cc5
+    verified-commit: d3578df78286e4cde1099cadc7297110ad880887
   params:
     build-platforms:
     - linux/x86_64
@@ -2353,9 +2353,9 @@ tests:
   group: openshift-4.20
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: b543d63b9118ebd2ccff7848e99b394aae270e86
+    verified-commit: a12abc60c0cdbf0750cec1611e0bb8e51d351774
   params:
     build-platforms:
     - linux/x86_64
@@ -2400,9 +2400,9 @@ tests:
   group: openshift-4.20
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 155ba6949e5fad5201bbe322ed94787ad2ab8948
+    verified-commit: 3fcdc370ae58f96c0ac8b59058a04af7d006342d
   params:
     build-platforms:
     - linux/x86_64
@@ -2439,9 +2439,9 @@ tests:
   group: openshift-4.20
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: e23fb0140cff7230be8428055f8e4f2e93a19377
+    verified-commit: 6d2e320b622dd68686073f215739981b7086d17b
   params:
     build-platforms:
     - linux/x86_64
@@ -2454,9 +2454,9 @@ tests:
   group: openshift-4.20
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 5c76a5d20e9152e749a9bc82d3b1116b99f3fb97
+    verified-commit: 160d95d1cc49505b7b19597035361600909febe5
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -2475,9 +2475,9 @@ tests:
   group: openshift-4.20
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 8e58b3b9efbca5e9a4b8576cd6f565788e654212
+    verified-commit: 6cd2910d93a1fc021f400e8feb52a8185c2962c0
   params:
     build-platforms:
     - linux/x86_64
@@ -2514,9 +2514,9 @@ tests:
   group: openshift-4.20
   image: ose-frr
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.20-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: e035fb1b9bd47c4d0e18ba15b12b5dd08d73a6ce
+    verified-commit: 253c10cec528e49359f71f702af642c2f338ea01
   params:
     build-platforms:
     - linux/x86_64
@@ -2561,9 +2561,9 @@ tests:
   group: openshift-4.20
   image: ose-must-gather
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.20-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 12b74faa42840c2183e5ad015d3d3cf1be1dce35
+    verified-commit: 1542ea0c75251b863a484b4aad9dfd5463cd0f9e
   params:
     build-platforms:
     - linux/x86_64
@@ -2600,9 +2600,9 @@ tests:
   group: openshift-4.20
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.20-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.20-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: 2e591600f41b98bd839758cc386b860468f815f5
+    verified-commit: c5c30893b909f7c78eb5c4467800efbc2045369a
   params:
     build-platforms:
     - linux/x86_64
@@ -2614,9 +2614,9 @@ tests:
   group: openshift-4.21
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: ebe6b8c409b870e3ef13756204ba5a28c4e8607e
+    verified-commit: 078503b36df0373ddfd5f6093c550a16bd7e9652
   params:
     build-platforms:
     - linux/x86_64
@@ -2653,9 +2653,9 @@ tests:
   group: openshift-4.21
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: ca7348e00cdebd20b7c6d013154f5aa3ece1234c
+    verified-commit: a31e651b6335fba2b17c89522d61e8ef9b36a952
   params:
     build-platforms:
     - linux/x86_64
@@ -2700,9 +2700,9 @@ tests:
   group: openshift-4.21
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 87adfaa04327124f4b600b1f926eb78c3cc83301
+    verified-commit: a7a674aae126eab104b622da7cc69ddcae58da4b
   params:
     build-platforms:
     - linux/x86_64
@@ -2739,9 +2739,9 @@ tests:
   group: openshift-4.21
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 92aa1a34b2c1b66102dadd72f740e04afe6701be
+    verified-commit: 3a453d09a044dec0116cf9b24cfcefdf9ade80b8
   params:
     build-platforms:
     - linux/x86_64
@@ -2754,9 +2754,9 @@ tests:
   group: openshift-4.21
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 1be9982a4f0c683a499fb496812a369f78f5fa67
+    verified-commit: 2e0bf3b55c4a0aa915a8a1d5bb34c216fdd4e9ce
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -2775,9 +2775,9 @@ tests:
   group: openshift-4.21
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.21-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: 216127fd9a8b90e58097d48ada47821a5c6a91d8
+    verified-commit: cf6308cc802800716afd2c95be7bea6431760824
   params:
     build-platforms:
     - linux/x86_64
@@ -2814,9 +2814,9 @@ tests:
   group: openshift-4.21
   image: ose-frr
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.21-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 925bec139cf1bcaf52427deb65e518bb42dff3ee
+    verified-commit: bf63e6fb26395b7e8dc0311b2c619c3ee89c461a
   params:
     build-platforms:
     - linux/x86_64
@@ -2861,9 +2861,9 @@ tests:
   group: openshift-4.21
   image: ose-must-gather
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.21-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: cc42d3c919ce203d1242364195f67db832c5a8cf
+    verified-commit: d8b7cc2b9ced7167503f09bac58d76009510be7e
   params:
     build-platforms:
     - linux/x86_64
@@ -2900,9 +2900,9 @@ tests:
   group: openshift-4.21
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.21-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.21-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: 46ea82c8ecdbaa65188c257f8a06b017a8bbfe4e
+    verified-commit: 253632073c3adb3a05f6bbf50bd24f1f52304951
   params:
     build-platforms:
     - linux/x86_64
@@ -2914,9 +2914,9 @@ tests:
   group: openshift-4.22
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 1ba557c4e6f671795af431146d73335768d437a3
+    verified-commit: 69a72bc60576176dd3069626e0f25884d784fa9f
   params:
     build-platforms:
     - linux/x86_64
@@ -2953,9 +2953,9 @@ tests:
   group: openshift-4.22
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 54c4b7752f889187733e4c9fdc8a83c0ae408c3b
+    verified-commit: eb41a0263d39e642cd8d0849900b87f8f9e2a84e
   params:
     build-platforms:
     - linux/x86_64
@@ -3000,9 +3000,9 @@ tests:
   group: openshift-4.22
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: a98d26012199ce8467a7cfd72d821904d2521fb7
+    verified-commit: 2741db5a56bcc760ac530b3b3812b8be800097bd
   params:
     build-platforms:
     - linux/x86_64
@@ -3039,9 +3039,9 @@ tests:
   group: openshift-4.22
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 02d216c196bf51e9d147a7596c1289c7faf648d5
+    verified-commit: 1e6c91a6e5d5079efaeb58c0ee10bac814f9419c
   params:
     build-platforms:
     - linux/x86_64
@@ -3070,9 +3070,9 @@ tests:
   group: openshift-4.22
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 177cb6d50d1489e9b071ad332d13f1587f067b7d
+    verified-commit: 2ea623c2a3990b04b1f02ecdf313efa7a83b0554
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -3091,9 +3091,9 @@ tests:
   group: openshift-4.22
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.22-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: dbd6aa6fe3b66b1c237cc8a77feba7bfc7d15a59
+    verified-commit: 5c506ffd0ea8fa7dc893dd4836ad01fbe88722e6
   params:
     build-platforms:
     - linux/x86_64
@@ -3130,9 +3130,9 @@ tests:
   group: openshift-4.22
   image: ose-frr
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.22-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 89862cb24cceb1a1874c02564bf56628e52c0e54
+    verified-commit: 8abed9eea72c86512c241dccd42d5c100f2c3607
   params:
     build-platforms:
     - linux/x86_64
@@ -3177,9 +3177,9 @@ tests:
   group: openshift-4.22
   image: ose-must-gather
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.22-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: d369cd952c1941d0426e7ed086aa2944ad4073a3
+    verified-commit: f9fbc4a0af8dfe3457775229bd6c69cb3608fed9
   params:
     build-platforms:
     - linux/x86_64
@@ -3216,9 +3216,9 @@ tests:
   group: openshift-4.22
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.22-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.22-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: ec149fb69144c09e71d4b004f100eb3fdfd8d110
+    verified-commit: 69c5074553d5ce76b9da08ec3fab060e1cf23d05
   params:
     build-platforms:
     - linux/x86_64
@@ -3230,9 +3230,9 @@ tests:
   group: openshift-4.23
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 98774da4f7613c383f7d24f89c69726de7aa09fc
+    verified-commit: b91b858e18dd18a3da1d817013bb37fe8933b53c
   params:
     build-platforms:
     - linux/x86_64
@@ -3277,9 +3277,9 @@ tests:
   group: openshift-4.23
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: ba2650aa824d42e835e69c30b585b9ad3dceb090
+    verified-commit: ab423bfba03b61e8a8aa1634913938f2e8294570
   params:
     build-platforms:
     - linux/x86_64
@@ -3336,9 +3336,9 @@ tests:
   group: openshift-4.23
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 25d1568e4911a909a7b2c6324eddefa9fe8a6a98
+    verified-commit: 3396b0cb0ae983aeb39d4b6b11f6a17f7da0d875
   params:
     build-platforms:
     - linux/x86_64
@@ -3383,9 +3383,9 @@ tests:
   group: openshift-4.23
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: f74d79dcd6cb8ed8799ec1c0fecf671d47dbb42a
+    verified-commit: 501ba3fad33c43b9f04175eb9cf1a06b4ba5cb0c
   params:
     build-platforms:
     - linux/x86_64
@@ -3418,9 +3418,9 @@ tests:
   group: openshift-4.23
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: 488ecf1cd999e1a18a75bf7b61ff275acb71790c
+    verified-commit: ea6eb5d3035c23276e5ec37f33dad79791d360e8
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -3439,9 +3439,9 @@ tests:
   group: openshift-4.23
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-4.23-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: ccf6b1ba46456c54c38eeae9ff16431080cf3fa7
+    verified-commit: f0746204fb4781f44ed5aa3586afad8165b98ccf
   params:
     build-platforms:
     - linux/x86_64
@@ -3486,9 +3486,9 @@ tests:
   group: openshift-4.23
   image: ose-frr
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-ose-frr
+    revision: art-openshift-4.23-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 8ccd6252ef38d75a5c8b3ef6001952f93e4da965
+    verified-commit: b3aa78365fe32bc7b0a67e6d92efb52721706e15
   params:
     build-platforms:
     - linux/x86_64
@@ -3545,9 +3545,9 @@ tests:
   group: openshift-4.23
   image: ose-must-gather
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-4.23-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 0898f9dc26ef87fe2fda4c60a9aeb0f78cbc59ea
+    verified-commit: ca85f365beb2ae3ba01e42c1be4e51b45cbb736c
   params:
     build-platforms:
     - linux/x86_64
@@ -3592,9 +3592,9 @@ tests:
   group: openshift-4.23
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-4.23-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-4.23-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: c7a328e3d6075389832db2eb6b7553aed2ddee68
+    verified-commit: 78a0f4ed53945a1aa47027cbb9830b7b4db84252
   params:
     build-platforms:
     - linux/x86_64
@@ -3606,9 +3606,9 @@ tests:
   group: openshift-5.0
   image: openshift-base-nodejs.rhel9
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-base-nodejs.rhel9
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-base-nodejs.rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 2871c5ed09d6f1293b90fd1fc492e7b2f022ff97
+    verified-commit: dcb13afef1e0934cef50aa73c3572fe227d4bf1b
   params:
     build-platforms:
     - linux/x86_64
@@ -3645,9 +3645,9 @@ tests:
   group: openshift-5.0
   image: openshift-base-rhel9
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-base-rhel9
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-base-rhel9
     url: https://github.com/openshift-priv/ocp-build-data
-    verified-commit: 18ea539da7236283873c8f40cf95ae49461ff7b9
+    verified-commit: 10577fb78c461a1bef44c7420f6652827dfa5881
   params:
     build-platforms:
     - linux/x86_64
@@ -3692,9 +3692,9 @@ tests:
   group: openshift-5.0
   image: openshift-enterprise-base-rhel9
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-enterprise-base-rhel9
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-base-rhel9
     url: https://github.com/openshift-priv/images
-    verified-commit: 1d2ad3302f4b419eb050afdd8e461af03ff409a1
+    verified-commit: 03e6aa03f8919a69c46e65996d3a1b726398ede5
   params:
     build-platforms:
     - linux/x86_64
@@ -3731,9 +3731,9 @@ tests:
   group: openshift-5.0
   image: openshift-enterprise-cli
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-enterprise-cli
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-cli
     url: https://github.com/openshift-priv/oc
-    verified-commit: 6f34eb6b5c02c188d1f06a2f444a128ccdbc7d58
+    verified-commit: ca8d969bfafc0c00ff152681dc54c3b5bbf0356f
   params:
     build-platforms:
     - linux/x86_64
@@ -3762,9 +3762,9 @@ tests:
   group: openshift-5.0
   image: openshift-enterprise-console
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-enterprise-console
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-console
     url: https://github.com/openshift-priv/console
-    verified-commit: cb12072965066f8701343e4b175033012923c70c
+    verified-commit: 678b7da0a4bc592f2237708fcdf09525299b8549
   params:
     build-platforms:
     - linux-d160-m2xlarge/amd64
@@ -3783,9 +3783,9 @@ tests:
   group: openshift-5.0
   image: openshift-enterprise-hyperkube
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-openshift-enterprise-hyperkube
+    revision: art-openshift-5.0-assembly-stream-dgk-openshift-enterprise-hyperkube
     url: https://github.com/openshift-priv/kubernetes
-    verified-commit: ef303ab2d085515a217dda2cd4fa1fddb5ab013e
+    verified-commit: 82de386d2959bedadcac84a159178fcd97a65793
   params:
     build-platforms:
     - linux/x86_64
@@ -3822,9 +3822,9 @@ tests:
   group: openshift-5.0
   image: ose-frr
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-ose-frr
+    revision: art-openshift-5.0-assembly-stream-dgk-ose-frr
     url: https://github.com/openshift-priv/frr
-    verified-commit: 7f68c308f6f1f0341618c31e1e0d33750866ff20
+    verified-commit: dd75439ef23ea001233258d076a682147ddee822
   params:
     build-platforms:
     - linux/x86_64
@@ -3869,9 +3869,9 @@ tests:
   group: openshift-5.0
   image: ose-must-gather
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-ose-must-gather
+    revision: art-openshift-5.0-assembly-stream-dgk-ose-must-gather
     url: https://github.com/openshift-priv/must-gather
-    verified-commit: 437621a48d39d9f9ba430384ad01c6b33201de92
+    verified-commit: b5b6b094ccbf83dc7446e8733bd9dc4194d637c3
   params:
     build-platforms:
     - linux/x86_64
@@ -3908,9 +3908,9 @@ tests:
   group: openshift-5.0
   image: ptp-operator-must-gather
   source:
-    revision: art-openshift-5.0-assembly-test-dgk-ptp-operator-must-gather
+    revision: art-openshift-5.0-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
-    verified-commit: f9f3bc517caeca66302aa3d4c4ed8704d4093a0f
+    verified-commit: bd893dca028b8940656fad00a6fe8d847c76c82c
   params:
     build-platforms:
     - linux/x86_64

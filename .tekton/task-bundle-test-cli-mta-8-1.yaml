@@ -21,7 +21,7 @@ spec:
   - name: git-url
     value: https://github.com/openshift-priv/migtools-mta-kantra
   - name: revision
-    value: art-mta-8.1-assembly-test-dgk-mta-cli
+    value: art-mta-8.1-assembly-stream-dgk-mta-cli
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-cli-mta-8-1-{{revision}}
   - name: image-expires-after

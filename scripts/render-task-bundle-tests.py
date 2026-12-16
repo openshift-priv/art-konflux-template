@@ -180,7 +180,7 @@ def render():
         pairs.add(pair)
         if not test["source"]["url"].startswith("https://github.com/openshift-priv/"):
             raise ValueError(f"Expected a prepared private source repository: {name}")
-        expected_branch = "art-" + test["group"] + "-assembly-test-dgk-" + test["image"]
+        expected_branch = "art-" + test["group"] + "-assembly-stream-dgk-" + test["image"]
         if test["source"]["revision"] != expected_branch:
             raise ValueError(f"Expected the ART-prepared branch: {name}")
         if not test["params"]["build-platforms"]:

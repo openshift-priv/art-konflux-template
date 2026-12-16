@@ -21,7 +21,7 @@ spec:
   - name: git-url
     value: https://github.com/openshift-priv/hypershift-oadp-plugin
   - name: revision
-    value: art-oadp-1.5-assembly-test-dgk-oadp-hypershift-velero-plugin
+    value: art-oadp-1.5-assembly-stream-dgk-oadp-hypershift-velero-plugin
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-hypershift-plugin-oadp-1-5-{{revision}}
   - name: image-expires-after

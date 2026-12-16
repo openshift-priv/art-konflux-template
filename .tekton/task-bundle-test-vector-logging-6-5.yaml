@@ -21,7 +21,7 @@ spec:
   - name: git-url
     value: https://github.com/openshift-priv/vector
   - name: revision
-    value: art-logging-6.5-assembly-test-dgk-vector
+    value: art-logging-6.5-assembly-stream-dgk-vector
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-vector-logging-6-5-{{revision}}
   - name: image-expires-after

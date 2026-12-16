@@ -32,8 +32,10 @@ Console retains its larger amd64/arm64 worker overrides.
 An ART-prepared branch contains the rebased root `Dockerfile`, parent image
 references, and dependency configuration. For example, CLI 4.19 uses
 `openshift-priv/oc`, branch
-`art-openshift-4.19-assembly-test-dgk-openshift-enterprise-cli`.
-All 124 branches and root Dockerfiles were verified when importing the matrix.
+`art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-cli`.
+All catalog entries use the `stream` assembly so the tests follow ART's stream
+build sources instead of older test assemblies.
+All 124 stream branches and root Dockerfiles were verified when switching the matrix.
 `verified-commit` records that inspection; checkout resolves the configured
 branch at build time and records the actual commit in task results/provenance.
 When refreshing prepared branches, review the corresponding prefetch settings.

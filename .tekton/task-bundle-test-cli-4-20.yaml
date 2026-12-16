@@ -21,7 +21,7 @@ spec:
   - name: git-url
     value: https://github.com/openshift-priv/oc
   - name: revision
-    value: art-openshift-4.20-assembly-test-dgk-openshift-enterprise-cli
+    value: art-openshift-4.20-assembly-stream-dgk-openshift-enterprise-cli
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-cli-4-20-{{revision}}
   - name: image-expires-after
