@@ -40,10 +40,9 @@ Commit `.tekton/task-bundle-test-cli-4-19.yaml` to a template pull request. PaC
 matches every authorized pull request targeting main and creates the native
 PipelineRun. Do not apply that file directly for normal PR gating.
 
-The build uses the prepared branch's vendored dependencies with hermetic mode,
-the standard x86_64 worker, and the existing clone/build/scan task graph. This
-trial is temporarily x86_64-only while source authentication and checkout are
-verified. Restore aarch64, ppc64le, and s390x after the trial works.
+The build uses the prepared branch's vendored dependencies with hermetic mode
+and the existing clone/build/scan task graph. It builds x86_64, aarch64, ppc64le,
+and s390x images and combines them into a multi-architecture image index.
 The prepared branch is resolved when cloning; its resolved commit is recorded in the task
 results and provenance. Output tags include the template PR commit and expire
 after five days. Source authentication uses a GitHub App installation token
