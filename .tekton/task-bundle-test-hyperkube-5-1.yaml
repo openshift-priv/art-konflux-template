@@ -12,19 +12,19 @@ metadata:
     pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
   labels:
     appstudio.openshift.io/application: art-konflux-template
-    appstudio.openshift.io/component: task-bundle-test-frr-4-17
+    appstudio.openshift.io/component: task-bundle-test-hyperkube-5-1
     pipelines.appstudio.openshift.io/type: build
     kueue.x-k8s.io/priority-class: build-priority-10
-  name: task-bundle-test-frr-4-17
+  name: task-bundle-test-hyperkube-5-1
   namespace: ocp-art-tenant
 spec:
   params:
   - name: git-url
-    value: https://github.com/openshift-priv/frr
+    value: https://github.com/openshift-priv/kubernetes
   - name: revision
-    value: art-openshift-4.17-assembly-stream-dgk-ose-frr
+    value: art-openshift-5.1-assembly-stream-dgk-openshift-enterprise-hyperkube
   - name: output-image
-    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-frr-4-17-{{revision}}
+    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-hyperkube-5-1-{{revision}}
   - name: image-expires-after
     value: 5d
   - name: build-platforms
@@ -38,7 +38,7 @@ spec:
   - name: hermetic
     value: 'true'
   - name: prefetch-input
-    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhocp-4.17-for-rhel-9-aarch64-rpms":{"module_hotfixes":"1"},"rhocp-4.17-for-rhel-9-ppc64le-rpms":{"module_hotfixes":"1"},"rhocp-4.17-for-rhel-9-s390x-rpms":{"module_hotfixes":"1"},"rhocp-4.17-for-rhel-9-x86_64-rpms":{"module_hotfixes":"1"}}}}]'
+    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"}}}}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -162,7 +162,7 @@ spec:
         name: github-app-source-auth
       params:
       - name: repository
-        value: openshift-priv/frr
+        value: openshift-priv/kubernetes
       - name: app-secret-name
         value: art-source-github-app
     - name: clone-repository
@@ -544,7 +544,7 @@ spec:
     - name: netrc
       optional: true
   taskRunTemplate:
-    serviceAccountName: build-pipeline-task-bundle-test-frr-4-17
+    serviceAccountName: build-pipeline-task-bundle-test-hyperkube-5-1
   workspaces:
   - name: git-auth
     secret:
