@@ -94,6 +94,16 @@ def pipeline_run(template, defaults, test):
     spec["taskRunSpecs"] = [
         {"pipelineTaskName": "generate-source-auth", "serviceAccountName": defaults["auth-service-account"]}
     ]
+    for task_name, steps in test.get("step-resources", {}).items():
+        spec["taskRunSpecs"].append(
+            {
+                "pipelineTaskName": task_name,
+                "stepSpecs": [
+                    {"name": step_name, "computeResources": {"limits": resources}}
+                    for step_name, resources in steps.items()
+                ],
+            }
+        )
     # Match ART's memory allowances for dependency prefetch and large source scans.
     memory = {"prefetch-dependencies": "10Gi", "sast-shell-check": "10Gi"}
     for task in tasks:

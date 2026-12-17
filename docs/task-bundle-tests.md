@@ -1,6 +1,6 @@
 # Native task bundle tests
 
-Template pull requests run the complete ART AI helpers image testing matrix directly in
+Template pull requests run the complete configured image testing matrix directly in
 Konflux. Each image/version has its own Component and PaC PipelineRun in the
 `art-konflux-template` Application, namespace `ocp-art-tenant`. Existing image,
 bundle, and FBC template pipelines remain enabled.
@@ -14,18 +14,15 @@ and prefetch settings. The source is
 
 | Coverage | Image/version entries |
 | --- | ---: |
-| OCP 4.12–4.23 and 5.0 | 119 |
+| OCP 4.12, 4.14, 4.16, 4.18–4.23 and 5.0–5.2 | 124 |
 | Logging 6.5: vector | 1 |
 | OADP 1.5: three Velero plugins | 3 |
-| MTA 8.2: mta-cli | 1 |
-| Total | 124 |
+| MTA 8.3: mta-cli | 1 |
+| Total | 129 |
 
-All 124 entries are enabled, producing 429 architecture builds. The imported
-ART AI helpers matrix is unchanged except that MTA CLI uses MTA 8.2 instead of
-8.1. Its prepared stream branch and build-data revision are recorded in the
-matrix. CLI 4.19 builds x86_64, aarch64, ppc64le, and s390x into a
-multi-architecture image index.
-OCP 4.12/4.13 use their build-data x86_64-only Konflux configuration. PTP uses
+All 129 entries are enabled, including driver-toolkit for each OCP version and driver-toolkit-rhel10 for 5.0–5.2. CLI 4.19 builds
+x86_64, aarch64, ppc64le, and s390x into a multi-architecture image index.
+OCP 4.12 uses its build-data x86_64-only Konflux configuration. PTP uses
 its image-specific architecture restrictions; MTA supports x86_64 and aarch64.
 Console retains its larger amd64/arm64 worker overrides.
 
@@ -35,7 +32,7 @@ references, and dependency configuration. For example, CLI 4.19 uses
 `art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-cli`.
 All catalog entries use the `stream` assembly so the tests follow ART's stream
 build sources instead of older test assemblies.
-All 124 stream branches and root Dockerfiles were verified when switching the matrix.
+All 129 stream branches and root Dockerfiles were verified when switching the matrix.
 `verified-commit` records that inspection; checkout resolves the configured
 branch at build time and records the actual commit in task results/provenance.
 When refreshing prepared branches, review the corresponding prefetch settings.
@@ -105,10 +102,7 @@ cluster scheduling and quotas govern execution. No existing pipeline triggers
 are disabled. Subsequent PR events start the enabled native builds.
 
 Do not apply `.tekton/task-bundle-test-*.yaml` manually for normal PR gating.
-PaC matches authorized pull requests targeting `main` or
-`konflux/references/main` and creates those runs. The latter permits stacked PRs
-against MintMaker's dependency update branch to exercise the same full matrix.
-Allowed target branches are configured in the matrix defaults.
+PaC matches authorized pull requests targeting `main` or `konflux/references/main` and creates those runs. Allowed target branches are configured in the matrix defaults.
 
 ## Updating the matrix and task bundles
 
