@@ -12,30 +12,30 @@ metadata:
     pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
   labels:
     appstudio.openshift.io/application: art-konflux-template
-    appstudio.openshift.io/component: task-bundle-test-base-nodejs-4-13
+    appstudio.openshift.io/component: task-bundle-test-ptp-must-gather-5-1
     pipelines.appstudio.openshift.io/type: build
     kueue.x-k8s.io/priority-class: build-priority-10
-  name: task-bundle-test-base-nodejs-4-13
+  name: task-bundle-test-ptp-must-gather-5-1
   namespace: ocp-art-tenant
 spec:
   params:
   - name: git-url
-    value: https://github.com/openshift-priv/ocp-build-data
+    value: https://github.com/openshift-priv/ptp-operator
   - name: revision
-    value: art-openshift-4.13-assembly-stream-dgk-openshift-base-nodejs
+    value: art-openshift-5.1-assembly-stream-dgk-ptp-operator-must-gather
   - name: output-image
-    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-base-nodejs-4-13-{{revision}}
+    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-ptp-must-gather-5-1-{{revision}}
   - name: image-expires-after
     value: 5d
   - name: build-platforms
     value:
     - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
   - name: dockerfile
     value: Dockerfile
   - name: hermetic
     value: 'true'
-  - name: prefetch-input
-    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-8-for-x86_64-appstream-rpms":{"excludepkgs":"containernetworking-plugins"}}}}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -159,7 +159,7 @@ spec:
         name: github-app-source-auth
       params:
       - name: repository
-        value: openshift-priv/ocp-build-data
+        value: openshift-priv/ptp-operator
       - name: app-secret-name
         value: art-source-github-app
     - name: clone-repository
@@ -198,8 +198,6 @@ spec:
         value: $(params.image-expires-after)
       - name: enable-package-registry-proxy
         value: $(params.enable-package-registry-proxy)
-      - name: dev-package-managers
-        value: 'true'
       runAfter:
       - clone-repository
       taskRef:
@@ -541,7 +539,7 @@ spec:
     - name: netrc
       optional: true
   taskRunTemplate:
-    serviceAccountName: build-pipeline-task-bundle-test-base-nodejs-4-13
+    serviceAccountName: build-pipeline-task-bundle-test-ptp-must-gather-5-1
   workspaces:
   - name: git-auth
     secret:

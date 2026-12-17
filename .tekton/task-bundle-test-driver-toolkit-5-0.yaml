@@ -12,30 +12,33 @@ metadata:
     pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
   labels:
     appstudio.openshift.io/application: art-konflux-template
-    appstudio.openshift.io/component: task-bundle-test-must-gather-4-13
+    appstudio.openshift.io/component: task-bundle-test-driver-toolkit-5-0
     pipelines.appstudio.openshift.io/type: build
     kueue.x-k8s.io/priority-class: build-priority-10
-  name: task-bundle-test-must-gather-4-13
+  name: task-bundle-test-driver-toolkit-5-0
   namespace: ocp-art-tenant
 spec:
   params:
   - name: git-url
-    value: https://github.com/openshift-priv/must-gather
+    value: https://github.com/openshift-priv/driver-toolkit
   - name: revision
-    value: art-openshift-4.13-assembly-stream-dgk-ose-must-gather
+    value: art-openshift-5.0-assembly-stream-dgk-driver-toolkit
   - name: output-image
-    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-must-gather-4-13-{{revision}}
+    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-driver-toolkit-5-0-{{revision}}
   - name: image-expires-after
     value: 5d
   - name: build-platforms
     value:
     - linux/x86_64
+    - linux-d160-m2xlarge/arm64
+    - linux/s390x
+    - linux/ppc64le
   - name: dockerfile
     value: Dockerfile
   - name: hermetic
     value: 'true'
   - name: prefetch-input
-    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-8-for-x86_64-appstream-rpms":{"excludepkgs":"containernetworking-plugins"}}}}]'
+    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8":{"module_hotfixes":"1"},"rhocp-5.0-for-rhel-9-aarch64-rpms":{"module_hotfixes":"1"},"rhocp-5.0-for-rhel-9-ppc64le-rpms":{"module_hotfixes":"1"},"rhocp-5.0-for-rhel-9-s390x-rpms":{"module_hotfixes":"1"},"rhocp-5.0-for-rhel-9-x86_64-rpms":{"module_hotfixes":"1"}}}}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -159,7 +162,7 @@ spec:
         name: github-app-source-auth
       params:
       - name: repository
-        value: openshift-priv/must-gather
+        value: openshift-priv/driver-toolkit
       - name: app-secret-name
         value: art-source-github-app
     - name: clone-repository
@@ -541,7 +544,7 @@ spec:
     - name: netrc
       optional: true
   taskRunTemplate:
-    serviceAccountName: build-pipeline-task-bundle-test-must-gather-4-13
+    serviceAccountName: build-pipeline-task-bundle-test-driver-toolkit-5-0
   workspaces:
   - name: git-auth
     secret:
@@ -551,6 +554,12 @@ spec:
   taskRunSpecs:
   - pipelineTaskName: generate-source-auth
     serviceAccountName: konflux-bot-0
+  - pipelineTaskName: build-images
+    stepSpecs:
+    - name: prepare-sboms
+      computeResources:
+        limits:
+          memory: 16Gi
   - pipelineTaskName: prefetch-dependencies
     computeResources:
       requests:

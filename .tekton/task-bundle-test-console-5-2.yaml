@@ -12,25 +12,25 @@ metadata:
     pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
   labels:
     appstudio.openshift.io/application: art-konflux-template
-    appstudio.openshift.io/component: task-bundle-test-base-rhel8-4-15
+    appstudio.openshift.io/component: task-bundle-test-console-5-2
     pipelines.appstudio.openshift.io/type: build
     kueue.x-k8s.io/priority-class: build-priority-10
-  name: task-bundle-test-base-rhel8-4-15
+  name: task-bundle-test-console-5-2
   namespace: ocp-art-tenant
 spec:
   params:
   - name: git-url
-    value: https://github.com/openshift-priv/ocp-build-data
+    value: https://github.com/openshift-priv/console
   - name: revision
-    value: art-openshift-4.15-assembly-stream-dgk-openshift-base-rhel8
+    value: art-openshift-5.2-assembly-stream-dgk-openshift-enterprise-console
   - name: output-image
-    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-base-rhel8-4-15-{{revision}}
+    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-console-5-2-{{revision}}
   - name: image-expires-after
     value: 5d
   - name: build-platforms
     value:
-    - linux/x86_64
-    - linux/arm64
+    - linux-d160-m2xlarge/amd64
+    - linux-d160-m2xlarge/arm64
     - linux/s390x
     - linux/ppc64le
   - name: dockerfile
@@ -38,7 +38,7 @@ spec:
   - name: hermetic
     value: 'true'
   - name: prefetch-input
-    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-8-for-aarch64-appstream-rpms":{"excludepkgs":"containernetworking-plugins"},"rhel-8-for-ppc64le-appstream-rpms":{"excludepkgs":"containernetworking-plugins"},"rhel-8-for-s390x-appstream-rpms":{"excludepkgs":"containernetworking-plugins"},"rhel-8-for-x86_64-appstream-rpms":{"excludepkgs":"containernetworking-plugins"}}}}]'
+    value: '[{"type":"yarn","path":"frontend"}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -162,7 +162,7 @@ spec:
         name: github-app-source-auth
       params:
       - name: repository
-        value: openshift-priv/ocp-build-data
+        value: openshift-priv/console
       - name: app-secret-name
         value: art-source-github-app
     - name: clone-repository
@@ -544,7 +544,7 @@ spec:
     - name: netrc
       optional: true
   taskRunTemplate:
-    serviceAccountName: build-pipeline-task-bundle-test-base-rhel8-4-15
+    serviceAccountName: build-pipeline-task-bundle-test-console-5-2
   workspaces:
   - name: git-auth
     secret:
