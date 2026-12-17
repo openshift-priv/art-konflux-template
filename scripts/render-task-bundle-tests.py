@@ -53,6 +53,9 @@ def pipeline_run(template, defaults, test):
     metadata["labels"]["appstudio.openshift.io/application"] = defaults["application"]
     metadata["labels"]["kueue.x-k8s.io/priority-class"] = defaults["priority-class"]
     metadata["annotations"]["pipelinesascode.tekton.dev/task"] = "custom-tasks/github-app-source-auth.yaml"
+    metadata["annotations"]["pipelinesascode.tekton.dev/on-cel-expression"] = (
+        'event == "pull_request" && target_branch in ' + json.dumps(defaults["target-branches"])
+    )
     run.pop("status", None)
 
     spec = run["spec"]
