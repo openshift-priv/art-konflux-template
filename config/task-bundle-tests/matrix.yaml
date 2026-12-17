@@ -15,9 +15,12 @@ defaults:
   - openshift-release-dev-pull-secret
   - reg-redhat-art-bot-pull-secret
   - reg-redhat-art-bot-pull-secret-brew
+  target-branches:
+  - main
+  - konflux/references/main
 build-data-revisions:
   logging-6.5: 1efe765d0eadc4f7643765df361ba90f21b103ce
-  mta-8.1: d40ed83c641fa122f78bf47f86ebe70dc99ac5f8
+  mta-8.2: 0a553c08c2fa998ce57f16b978d4a13e28cfbcfe
   oadp-1.5: e4d26626682ce8ed25bf27249d2880e57820ba13
   openshift-4.12: b27f70e4c4923d734604461fcada66e6a34bb686
   openshift-4.13: 1142723fbed514eb747d2befcfeb6e7de3a3b9f7
@@ -56,13 +59,13 @@ tests:
     prefetch-dependencies:
       dev-package-managers: 'true'
   enabled: true
-- name: task-bundle-test-cli-mta-8-1
-  group: mta-8.1
+- name: task-bundle-test-cli-mta-8-2
+  group: mta-8.2
   image: mta-cli
   source:
-    revision: art-mta-8.1-assembly-stream-dgk-mta-cli
+    revision: art-mta-8.2-assembly-stream-dgk-mta-cli
     url: https://github.com/openshift-priv/migtools-mta-kantra
-    verified-commit: 34c556141e54b1ce7d89522b9545bdb105e4f766
+    verified-commit: d02e2a1cad2ecf659d4b743ab6025c0b63b92d30
   params:
     build-platforms:
     - linux/x86_64
@@ -117,7 +120,7 @@ tests:
     prefetch-input:
     - type: gomod
       path: .
-  enabled: false
+  enabled: true
 - name: task-bundle-test-aws-plugin-oadp-1-5
   group: oadp-1.5
   image: oadp-velero-plugin-for-aws
@@ -140,7 +143,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-4-12
   group: openshift-4.12
   image: openshift-base-nodejs
@@ -164,7 +167,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel8-4-12
   group: openshift-4.12
   image: openshift-base-rhel8
@@ -188,7 +191,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-4-12
   group: openshift-4.12
   image: openshift-enterprise-base
@@ -210,7 +213,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-12
   group: openshift-4.12
   image: openshift-enterprise-cli
@@ -240,7 +243,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-12
   group: openshift-4.12
   image: openshift-enterprise-hyperkube
@@ -262,7 +265,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-12
   group: openshift-4.12
   image: ose-frr
@@ -286,7 +289,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-12
   group: openshift-4.12
   image: ose-must-gather
@@ -308,7 +311,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-12
   group: openshift-4.12
   image: ptp-operator-must-gather
@@ -320,7 +323,7 @@ tests:
     build-platforms:
     - linux/x86_64
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-4-13
   group: openshift-4.13
   image: openshift-base-nodejs
@@ -342,7 +345,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel8-4-13
   group: openshift-4.13
   image: openshift-base-rhel8
@@ -364,7 +367,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-4-13
   group: openshift-4.13
   image: openshift-enterprise-base
@@ -386,7 +389,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-13
   group: openshift-4.13
   image: openshift-enterprise-cli
@@ -416,7 +419,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-13
   group: openshift-4.13
   image: openshift-enterprise-hyperkube
@@ -438,7 +441,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-13
   group: openshift-4.13
   image: ose-frr
@@ -462,7 +465,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-13
   group: openshift-4.13
   image: ose-must-gather
@@ -484,7 +487,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-13
   group: openshift-4.13
   image: ptp-operator-must-gather
@@ -496,7 +499,7 @@ tests:
     build-platforms:
     - linux/x86_64
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-4-14
   group: openshift-4.14
   image: openshift-base-nodejs
@@ -527,7 +530,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel8-4-14
   group: openshift-4.14
   image: openshift-base-rhel8
@@ -558,7 +561,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-14
   group: openshift-4.14
   image: openshift-base-rhel9
@@ -605,7 +608,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-4-14
   group: openshift-4.14
   image: openshift-enterprise-base
@@ -636,7 +639,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-14
   group: openshift-4.14
   image: openshift-enterprise-cli
@@ -672,7 +675,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-14
   group: openshift-4.14
   image: openshift-enterprise-hyperkube
@@ -711,7 +714,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-14
   group: openshift-4.14
   image: ose-frr
@@ -758,7 +761,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-14
   group: openshift-4.14
   image: ose-must-gather
@@ -789,7 +792,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-14
   group: openshift-4.14
   image: ptp-operator-must-gather
@@ -803,7 +806,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-4-15
   group: openshift-4.15
   image: openshift-base-nodejs
@@ -834,7 +837,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel8-4-15
   group: openshift-4.15
   image: openshift-base-rhel8
@@ -865,7 +868,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-15
   group: openshift-4.15
   image: openshift-base-rhel9
@@ -912,7 +915,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-4-15
   group: openshift-4.15
   image: openshift-enterprise-base
@@ -943,7 +946,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-15
   group: openshift-4.15
   image: openshift-enterprise-cli
@@ -979,7 +982,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-15
   group: openshift-4.15
   image: openshift-enterprise-hyperkube
@@ -1018,7 +1021,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-15
   group: openshift-4.15
   image: ose-frr
@@ -1065,7 +1068,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-15
   group: openshift-4.15
   image: ose-must-gather
@@ -1096,7 +1099,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-15
   group: openshift-4.15
   image: ptp-operator-must-gather
@@ -1110,7 +1113,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-16
   group: openshift-4.16
   image: openshift-base-nodejs.rhel9
@@ -1149,7 +1152,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-16
   group: openshift-4.16
   image: openshift-base-rhel9
@@ -1196,7 +1199,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-16
   group: openshift-4.16
   image: openshift-enterprise-base-rhel9
@@ -1235,7 +1238,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-16
   group: openshift-4.16
   image: openshift-enterprise-cli
@@ -1271,7 +1274,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-16
   group: openshift-4.16
   image: openshift-enterprise-hyperkube
@@ -1310,7 +1313,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-16
   group: openshift-4.16
   image: ose-frr
@@ -1357,7 +1360,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-16
   group: openshift-4.16
   image: ose-must-gather
@@ -1396,7 +1399,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-16
   group: openshift-4.16
   image: ptp-operator-must-gather
@@ -1410,7 +1413,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-17
   group: openshift-4.17
   image: openshift-base-nodejs.rhel9
@@ -1449,7 +1452,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-17
   group: openshift-4.17
   image: openshift-base-rhel9
@@ -1496,7 +1499,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-17
   group: openshift-4.17
   image: openshift-enterprise-base-rhel9
@@ -1535,7 +1538,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-17
   group: openshift-4.17
   image: openshift-enterprise-cli
@@ -1571,7 +1574,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-17
   group: openshift-4.17
   image: openshift-enterprise-hyperkube
@@ -1610,7 +1613,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-17
   group: openshift-4.17
   image: ose-frr
@@ -1657,7 +1660,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-17
   group: openshift-4.17
   image: ose-must-gather
@@ -1696,7 +1699,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-17
   group: openshift-4.17
   image: ptp-operator-must-gather
@@ -1710,7 +1713,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-18
   group: openshift-4.18
   image: openshift-base-nodejs.rhel9
@@ -1749,7 +1752,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-18
   group: openshift-4.18
   image: openshift-base-rhel9
@@ -1796,7 +1799,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-18
   group: openshift-4.18
   image: openshift-enterprise-base-rhel9
@@ -1835,7 +1838,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-18
   group: openshift-4.18
   image: openshift-enterprise-cli
@@ -1871,7 +1874,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-18
   group: openshift-4.18
   image: openshift-enterprise-hyperkube
@@ -1910,7 +1913,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-18
   group: openshift-4.18
   image: ose-frr
@@ -1957,7 +1960,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-18
   group: openshift-4.18
   image: ose-must-gather
@@ -1996,7 +1999,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-18
   group: openshift-4.18
   image: ptp-operator-must-gather
@@ -2010,7 +2013,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-19
   group: openshift-4.19
   image: openshift-base-nodejs.rhel9
@@ -2049,7 +2052,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-19
   group: openshift-4.19
   image: openshift-base-rhel9
@@ -2096,7 +2099,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-19
   group: openshift-4.19
   image: openshift-enterprise-base-rhel9
@@ -2135,7 +2138,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-19
   group: openshift-4.19
   image: openshift-enterprise-cli
@@ -2171,7 +2174,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-19
   group: openshift-4.19
   image: openshift-enterprise-hyperkube
@@ -2210,7 +2213,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-19
   group: openshift-4.19
   image: ose-frr
@@ -2257,7 +2260,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-19
   group: openshift-4.19
   image: ose-must-gather
@@ -2296,7 +2299,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-19
   group: openshift-4.19
   image: ptp-operator-must-gather
@@ -2310,7 +2313,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-20
   group: openshift-4.20
   image: openshift-base-nodejs.rhel9
@@ -2349,7 +2352,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-20
   group: openshift-4.20
   image: openshift-base-rhel9
@@ -2396,7 +2399,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-20
   group: openshift-4.20
   image: openshift-enterprise-base-rhel9
@@ -2435,7 +2438,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-20
   group: openshift-4.20
   image: openshift-enterprise-cli
@@ -2471,7 +2474,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-20
   group: openshift-4.20
   image: openshift-enterprise-hyperkube
@@ -2510,7 +2513,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-20
   group: openshift-4.20
   image: ose-frr
@@ -2557,7 +2560,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-20
   group: openshift-4.20
   image: ose-must-gather
@@ -2596,7 +2599,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-20
   group: openshift-4.20
   image: ptp-operator-must-gather
@@ -2610,7 +2613,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-21
   group: openshift-4.21
   image: openshift-base-nodejs.rhel9
@@ -2649,7 +2652,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-21
   group: openshift-4.21
   image: openshift-base-rhel9
@@ -2696,7 +2699,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-21
   group: openshift-4.21
   image: openshift-enterprise-base-rhel9
@@ -2735,7 +2738,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-21
   group: openshift-4.21
   image: openshift-enterprise-cli
@@ -2771,7 +2774,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-21
   group: openshift-4.21
   image: openshift-enterprise-hyperkube
@@ -2810,7 +2813,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-21
   group: openshift-4.21
   image: ose-frr
@@ -2857,7 +2860,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-21
   group: openshift-4.21
   image: ose-must-gather
@@ -2896,7 +2899,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-21
   group: openshift-4.21
   image: ptp-operator-must-gather
@@ -2910,7 +2913,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-22
   group: openshift-4.22
   image: openshift-base-nodejs.rhel9
@@ -2949,7 +2952,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-22
   group: openshift-4.22
   image: openshift-base-rhel9
@@ -2996,7 +2999,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-22
   group: openshift-4.22
   image: openshift-enterprise-base-rhel9
@@ -3035,7 +3038,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-22
   group: openshift-4.22
   image: openshift-enterprise-cli
@@ -3087,7 +3090,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-22
   group: openshift-4.22
   image: openshift-enterprise-hyperkube
@@ -3126,7 +3129,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-22
   group: openshift-4.22
   image: ose-frr
@@ -3173,7 +3176,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-22
   group: openshift-4.22
   image: ose-must-gather
@@ -3212,7 +3215,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-22
   group: openshift-4.22
   image: ptp-operator-must-gather
@@ -3226,7 +3229,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-4-23
   group: openshift-4.23
   image: openshift-base-nodejs.rhel9
@@ -3273,7 +3276,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-4-23
   group: openshift-4.23
   image: openshift-base-rhel9
@@ -3332,7 +3335,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-4-23
   group: openshift-4.23
   image: openshift-enterprise-base-rhel9
@@ -3379,7 +3382,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-4-23
   group: openshift-4.23
   image: openshift-enterprise-cli
@@ -3435,7 +3438,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-4-23
   group: openshift-4.23
   image: openshift-enterprise-hyperkube
@@ -3482,7 +3485,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-4-23
   group: openshift-4.23
   image: ose-frr
@@ -3541,7 +3544,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-4-23
   group: openshift-4.23
   image: ose-must-gather
@@ -3588,7 +3591,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-4-23
   group: openshift-4.23
   image: ptp-operator-must-gather
@@ -3602,7 +3605,7 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-nodejs-rhel9-5-0
   group: openshift-5.0
   image: openshift-base-nodejs.rhel9
@@ -3641,7 +3644,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-base-rhel9-5-0
   group: openshift-5.0
   image: openshift-base-rhel9
@@ -3688,7 +3691,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-enterprise-base-rhel9-5-0
   group: openshift-5.0
   image: openshift-enterprise-base-rhel9
@@ -3727,7 +3730,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-cli-5-0
   group: openshift-5.0
   image: openshift-enterprise-cli
@@ -3779,7 +3782,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-hyperkube-5-0
   group: openshift-5.0
   image: openshift-enterprise-hyperkube
@@ -3818,7 +3821,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-frr-5-0
   group: openshift-5.0
   image: ose-frr
@@ -3865,7 +3868,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-must-gather-5-0
   group: openshift-5.0
   image: ose-must-gather
@@ -3904,7 +3907,7 @@ tests:
   task-params:
     prefetch-dependencies:
       dev-package-managers: 'true'
-  enabled: false
+  enabled: true
 - name: task-bundle-test-ptp-must-gather-5-0
   group: openshift-5.0
   image: ptp-operator-must-gather
@@ -3918,4 +3921,4 @@ tests:
     - linux/arm64
     - linux/ppc64le
     hermetic: 'true'
-  enabled: false
+  enabled: true

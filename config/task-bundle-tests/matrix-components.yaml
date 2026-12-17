@@ -27,7 +27,7 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
-  name: task-bundle-test-cli-mta-8-1
+  name: task-bundle-test-cli-mta-8-2
   namespace: ocp-art-tenant
   labels:
     art.openshift.io/task-bundle-test: 'true'
@@ -40,7 +40,7 @@ metadata:
     mintmaker.appstudio.redhat.com/disabled: 'true'
 spec:
   application: art-konflux-template
-  componentName: task-bundle-test-cli-mta-8-1
+  componentName: task-bundle-test-cli-mta-8-2
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -77,6 +77,131 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-kubevirt-plugin-oadp-1-5
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-kubevirt-plugin-oadp-1-5
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-aws-plugin-oadp-1-5
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-aws-plugin-oadp-1-5
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel8-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel8-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-12
   namespace: ocp-art-tenant
   labels:
@@ -91,6 +216,206 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-12
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-12
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel8-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel8-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-4-13
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -127,6 +452,231 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-13
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-13
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel8-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel8-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-14
   namespace: ocp-art-tenant
   labels:
@@ -141,6 +691,231 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-14
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-14
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel8-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel8-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-4-15
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -177,6 +952,206 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-15
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-15
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-16
   namespace: ocp-art-tenant
   labels:
@@ -191,6 +1166,206 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-16
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-16
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-17
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -227,6 +1402,206 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-17
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-17
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-18
   namespace: ocp-art-tenant
   labels:
@@ -241,6 +1616,406 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-18
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-18
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-19
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-19
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-20
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -277,6 +2052,206 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-20
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-20
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-21
   namespace: ocp-art-tenant
   labels:
@@ -291,6 +2266,206 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-21
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-21
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-22
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
@@ -327,6 +2502,206 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-22
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-22
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-4-23
   namespace: ocp-art-tenant
   labels:
@@ -352,6 +2727,206 @@ spec:
 apiVersion: appstudio.redhat.com/v1alpha1
 kind: Component
 metadata:
+  name: task-bundle-test-console-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-4-23
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-4-23
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-nodejs-rhel9-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-nodejs-rhel9-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-base-rhel9-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-base-rhel9-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-enterprise-base-rhel9-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-enterprise-base-rhel9-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
   name: task-bundle-test-cli-5-0
   namespace: ocp-art-tenant
   labels:
@@ -366,6 +2941,131 @@ metadata:
 spec:
   application: art-konflux-template
   componentName: task-bundle-test-cli-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-console-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-console-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-hyperkube-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-hyperkube-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-frr-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-frr-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-must-gather-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-must-gather-5-0
+  containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
+  source:
+    git:
+      url: https://github.com/openshift-priv/art-konflux-template
+      revision: main
+      context: .
+      dockerfileUrl: Dockerfile
+---
+apiVersion: appstudio.redhat.com/v1alpha1
+kind: Component
+metadata:
+  name: task-bundle-test-ptp-must-gather-5-0
+  namespace: ocp-art-tenant
+  labels:
+    art.openshift.io/task-bundle-test: 'true'
+  annotations:
+    build.appstudio.openshift.io/request: configure-pac-no-mr
+    build.appstudio.openshift.io/pipeline: '{"name":"docker-build-multi-platform-oci-ta","bundle":"latest"}'
+    git-provider: github
+    git-provider-url: github.com
+    image.redhat.com/generate: 'false'
+    mintmaker.appstudio.redhat.com/disabled: 'true'
+spec:
+  application: art-konflux-template
+  componentName: task-bundle-test-ptp-must-gather-5-0
   containerImage: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images
   source:
     git:
