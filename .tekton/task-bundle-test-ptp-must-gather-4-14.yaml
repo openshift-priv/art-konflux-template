@@ -22,7 +22,7 @@ spec:
   - name: git-url
     value: https://github.com/openshift-priv/ptp-operator
   - name: revision
-    value: art-openshift-4.14-assembly-stream-dgk-ptp-operator-must-gather
+    value: 3949f1ac04d87fe412a2cb99978ae3d6f02974ce
   - name: output-image
     value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-ptp-must-gather-4-14-{{revision}}
   - name: image-expires-after
@@ -205,7 +205,7 @@ spec:
         - name: name
           value: prefetch-dependencies-oci-ta
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.13.0@sha256:312b93a0b90297c4f7902af3cdd09063dda7a01aebbc4776284b677878349633
+          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.12.1@sha256:66e121d176f8d4c0ac818ff7207c90cda12e03fb8748551c76e50f06ed0ddf51
         - name: kind
           value: task
         resolver: bundles

@@ -33,8 +33,12 @@ references, and dependency configuration. For example, CLI 4.19 uses
 All catalog entries use the `stream` assembly so the tests follow ART's stream
 build sources instead of older test assemblies.
 All 129 stream branches and root Dockerfiles were verified when switching the matrix.
-`verified-commit` records that inspection; checkout resolves the configured
-branch at build time and records the actual commit in task results/provenance.
+By default, checkout resolves the configured stream branch at build time.
+`source.verified-commit` records the last inspected revision. If a stream
+Dockerfile references an unpublished parent, set `source.pin-verified-commit: true`
+to check out that full SHA temporarily. Remove the flag and regenerate the
+manifests once the stream parent is available. The PTP 4.14 test uses this
+exception for the missing December 17 must-gather parent.
 When refreshing prepared branches, review the corresponding prefetch settings.
 
 Tests consume the parents already referenced by these Dockerfiles. They do not
@@ -43,6 +47,16 @@ and vector Cargo dependencies are prefetched where required. Vendored Go sources
 reuse their prepared dependencies; explicit layered-product Go prefetch settings
 are retained. The prepared kubevirt Velero plugin uses open network mode; the
 other prepared Dockerfiles use hermetic mode.
+
+## FBC fixture
+
+Both FBC template runs build `catalog.Dockerfile` with the OCP 4.18 operator
+registry base. The single test package uses the first bundle and related image
+digests from the [PF Status Relay 4.18 catalog](https://github.com/openshift-priv/art-fbc/blob/3dcd5247576fd7bbeff10722fbf7e67ff855d887/catalog/pf-status-relay-operator/catalog.yaml).
+It has a distinct package name so the pruning check does not interpret the
+fixture as a replacement for the released operator's full channel history.
+Use `opm validate catalog` and `opm render catalog` to check it locally.
+The ordinary image and bundle templates continue to use the root `Dockerfile`.
 
 ## Native PR builds
 
@@ -135,6 +149,10 @@ the renderer after changing the canonical template and commit its output in the
 same PR. `--check` detects drift without modifying files.
 
 ## Verification
+
+Run `python3 -m unittest discover -s scripts` and
+`python3 scripts/render-task-bundle-tests.py --check` after changing source
+selection or matrix parameters.
 
 Check that each PR check uses its expected source branch, completes its supported
 architecture builds, assembles the image index and publishes to the shared test
