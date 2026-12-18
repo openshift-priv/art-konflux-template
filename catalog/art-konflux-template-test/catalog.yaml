@@ -1,0 +1,50 @@
+# Test-only package with a released PF Status Relay bundle. Using a separate
+# package keeps this single-entry fixture independent of the live channel history.
+schema: olm.package
+name: art-konflux-template-test
+defaultChannel: stable
+---
+schema: olm.channel
+name: stable
+package: art-konflux-template-test
+entries:
+- name: pf-status-relay-operator.v4.18.0-202501230001
+---
+schema: olm.bundle
+name: pf-status-relay-operator.v4.18.0-202501230001
+package: art-konflux-template-test
+image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:d62745a5780f4224d49fad22be910e426cf3bfc3150b0e4cdc00fa69a6983a9b
+properties:
+- type: olm.gvk
+  value:
+    group: pfstatusrelay.openshift.io
+    kind: PFLACPMonitor
+    version: v1alpha1
+- type: olm.package
+  value:
+    packageName: art-konflux-template-test
+    version: 4.18.0-202501230001
+- type: olm.csv.metadata
+  value:
+    description: It deploys the pf-status-relay application.
+    displayName: pf-status-relay-operator
+    installModes:
+    - supported: false
+      type: OwnNamespace
+    - supported: false
+      type: SingleNamespace
+    - supported: false
+      type: MultiNamespace
+    - supported: true
+      type: AllNamespaces
+    provider:
+      name: openshift
+relatedImages:
+- image: registry.redhat.io/openshift4/ose-kube-rbac-proxy-rhel9@sha256:683e74056df40f38004b2145b8a037dd43b56376061915f37ccb50b5ed19b404
+  name: ose-kube-rbac-proxy-rhel9
+- image: registry.redhat.io/openshift4/pf-status-relay-operator-bundle@sha256:d62745a5780f4224d49fad22be910e426cf3bfc3150b0e4cdc00fa69a6983a9b
+  name: ''
+- image: registry.redhat.io/openshift4/pf-status-relay-rhel9-operator@sha256:9930cd2f6519e619da1811f04e4d3a73c29f519142064a1562e0759e251bf319
+  name: pf-status-relay-rhel9-operator
+- image: registry.redhat.io/openshift4/pf-status-relay-rhel9@sha256:bd8dddf22ed4d977127d8c1e89b868ecb4a34645ac09d376cedbcaa03176a846
+  name: pf-status-relay-rhel9

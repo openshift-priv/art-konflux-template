@@ -53,18 +53,30 @@ def pipeline_run(template, defaults, test):
     metadata["labels"]["appstudio.openshift.io/application"] = defaults["application"]
     metadata["labels"]["kueue.x-k8s.io/priority-class"] = defaults["priority-class"]
     metadata["annotations"]["pipelinesascode.tekton.dev/task"] = "custom-tasks/github-app-source-auth.yaml"
+    metadata["annotations"]["pipelinesascode.tekton.dev/on-cel-expression"] = (
+        'event == "pull_request" && target_branch in ' + json.dumps(defaults["target-branches"])
+    )
     run.pop("status", None)
 
     spec = run["spec"]
+    source = test["source"]
+    revision = source["revision"]
+    pin = source.get("pin-verified-commit", False)
+    if not isinstance(pin, bool):
+        raise ValueError(f"Expected a boolean for pin-verified-commit: {name}")
+    if pin:
+        revision = source.get("verified-commit", "")
+        if not isinstance(revision, str) or not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError(f"Expected a full verified commit SHA for pinned source: {name}")
     set_params(
         spec["params"],
         {
-            "git-url": test["source"]["url"],
-            "revision": test["source"]["revision"],
+            "git-url": source["url"],
             "output-image": defaults["output-repository"] + ":" + name + "-{{revision}}",
             "image-expires-after": "5d",
             "dockerfile": "Dockerfile",
             **test["params"],
+            "revision": revision,
         },
     )
     tasks = spec["pipelineSpec"]["tasks"]
@@ -74,7 +86,7 @@ def pipeline_run(template, defaults, test):
         "runAfter": ["init"],
         "taskRef": {"name": "github-app-source-auth"},
         "params": [
-            {"name": "repository", "value": test["source"]["url"].removeprefix("https://github.com/")},
+            {"name": "repository", "value": source["url"].removeprefix("https://github.com/")},
             {"name": "app-secret-name", "value": defaults["app-secret-name"]},
         ],
     }
@@ -91,6 +103,16 @@ def pipeline_run(template, defaults, test):
     spec["taskRunSpecs"] = [
         {"pipelineTaskName": "generate-source-auth", "serviceAccountName": defaults["auth-service-account"]}
     ]
+    for task_name, steps in test.get("step-resources", {}).items():
+        spec["taskRunSpecs"].append(
+            {
+                "pipelineTaskName": task_name,
+                "stepSpecs": [
+                    {"name": step_name, "computeResources": {"limits": resources}}
+                    for step_name, resources in steps.items()
+                ],
+            }
+        )
     # Match ART's memory allowances for dependency prefetch and large source scans.
     memory = {"prefetch-dependencies": "10Gi", "sast-shell-check": "10Gi"}
     for task in tasks:
