@@ -1,6 +1,6 @@
 # Native task bundle tests
 
-Template pull requests run one image per ART AI helpers matrix group directly in
+Template pull requests run the complete configured image testing matrix directly in
 Konflux. Each image/version has its own Component and PaC PipelineRun in the
 `art-konflux-template` Application, namespace `ocp-art-tenant`. Existing image,
 bundle, and FBC template pipelines remain enabled.
@@ -14,18 +14,15 @@ and prefetch settings. The source is
 
 | Coverage | Image/version entries |
 | --- | ---: |
-| OCP 4.12–4.23 and 5.0 | 119 |
+| OCP 4.12, 4.14, 4.16, 4.18–4.23 and 5.0–5.2 | 124 |
 | Logging 6.5: vector | 1 |
 | OADP 1.5: three Velero plugins | 3 |
-| MTA 8.1: mta-cli | 1 |
-| Total | 124 |
+| MTA 8.3: mta-cli | 1 |
+| Total | 129 |
 
-The full 124-entry catalog is retained as a reference. Only entries marked
-`enabled: true` are rendered and provisioned: CLI for each of 13 OCP versions,
-Vector for Logging 6.5, the hypershift Velero plugin for OADP 1.5, and MTA CLI
-for MTA 8.1. These 16 tests produce 56 architecture builds. CLI 4.19 builds
+All 129 entries are enabled, including driver-toolkit for each OCP version and driver-toolkit-rhel10 for 5.0–5.2. CLI 4.19 builds
 x86_64, aarch64, ppc64le, and s390x into a multi-architecture image index.
-OCP 4.12/4.13 use their build-data x86_64-only Konflux configuration. PTP uses
+OCP 4.12 uses its build-data x86_64-only Konflux configuration. PTP uses
 its image-specific architecture restrictions; MTA supports x86_64 and aarch64.
 Console retains its larger amd64/arm64 worker overrides.
 
@@ -35,9 +32,13 @@ references, and dependency configuration. For example, CLI 4.19 uses
 `art-openshift-4.19-assembly-stream-dgk-openshift-enterprise-cli`.
 All catalog entries use the `stream` assembly so the tests follow ART's stream
 build sources instead of older test assemblies.
-All 124 stream branches and root Dockerfiles were verified when switching the matrix.
-`verified-commit` records that inspection; checkout resolves the configured
-branch at build time and records the actual commit in task results/provenance.
+All 129 stream branches and root Dockerfiles were verified when switching the matrix.
+By default, checkout resolves the configured stream branch at build time.
+`source.verified-commit` records the last inspected revision. If a stream
+Dockerfile references an unpublished parent, set `source.pin-verified-commit: true`
+to check out that full SHA temporarily. Remove the flag and regenerate the
+manifests once the stream parent is available. The PTP 4.14 test uses this
+exception for the missing December 17 must-gather parent.
 When refreshing prepared branches, review the corresponding prefetch settings.
 
 Tests consume the parents already referenced by these Dockerfiles. They do not
@@ -46,6 +47,16 @@ and vector Cargo dependencies are prefetched where required. Vendored Go sources
 reuse their prepared dependencies; explicit layered-product Go prefetch settings
 are retained. The prepared kubevirt Velero plugin uses open network mode; the
 other prepared Dockerfiles use hermetic mode.
+
+## FBC fixture
+
+Both FBC template runs build `catalog.Dockerfile` with the OCP 4.18 operator
+registry base. The single test package uses the first bundle and related image
+digests from the [PF Status Relay 4.18 catalog](https://github.com/openshift-priv/art-fbc/blob/3dcd5247576fd7bbeff10722fbf7e67ff855d887/catalog/pf-status-relay-operator/catalog.yaml).
+It has a distinct package name so the pruning check does not interpret the
+fixture as a replacement for the released operator's full channel history.
+Use `opm validate catalog` and `opm render catalog` to check it locally.
+The ordinary image and bundle templates continue to use the root `Dockerfile`.
 
 ## Native PR builds
 
@@ -105,7 +116,7 @@ cluster scheduling and quotas govern execution. No existing pipeline triggers
 are disabled. Subsequent PR events start the enabled native builds.
 
 Do not apply `.tekton/task-bundle-test-*.yaml` manually for normal PR gating.
-PaC matches authorized pull requests targeting `main` and creates those runs.
+PaC matches authorized pull requests targeting `main` or `konflux/references/main` and creates those runs. Allowed target branches are configured in the matrix defaults.
 
 ## Updating the matrix and task bundles
 
@@ -138,6 +149,10 @@ the renderer after changing the canonical template and commit its output in the
 same PR. `--check` detects drift without modifying files.
 
 ## Verification
+
+Run `python3 -m unittest discover -s scripts` and
+`python3 scripts/render-task-bundle-tests.py --check` after changing source
+selection or matrix parameters.
 
 Check that each PR check uses its expected source branch, completes its supported
 architecture builds, assembles the image index and publishes to the shared test

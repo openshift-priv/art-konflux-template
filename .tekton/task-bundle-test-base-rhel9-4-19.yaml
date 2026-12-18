@@ -8,32 +8,37 @@ metadata:
     build.appstudio.redhat.com/pull_request_number: '{{pull_request_number}}'
     build.appstudio.redhat.com/target_branch: '{{target_branch}}'
     pipelinesascode.tekton.dev/max-keep-runs: '3'
-    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch == "main"
+    pipelinesascode.tekton.dev/on-cel-expression: event == "pull_request" && target_branch in ["main", "konflux/references/main"]
     pipelinesascode.tekton.dev/task: custom-tasks/github-app-source-auth.yaml
   labels:
     appstudio.openshift.io/application: art-konflux-template
-    appstudio.openshift.io/component: task-bundle-test-cli-4-13
+    appstudio.openshift.io/component: task-bundle-test-base-rhel9-4-19
     pipelines.appstudio.openshift.io/type: build
     kueue.x-k8s.io/priority-class: build-priority-10
-  name: task-bundle-test-cli-4-13
+  name: task-bundle-test-base-rhel9-4-19
   namespace: ocp-art-tenant
 spec:
   params:
   - name: git-url
-    value: https://github.com/openshift-priv/oc
+    value: https://github.com/openshift-priv/ocp-build-data
   - name: revision
-    value: art-openshift-4.13-assembly-stream-dgk-openshift-enterprise-cli
+    value: art-openshift-4.19-assembly-stream-dgk-openshift-base-rhel9
   - name: output-image
-    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-cli-4-13-{{revision}}
+    value: quay.io/redhat-user-workloads/ocp-art-tenant/art-konflux-template-images:task-bundle-test-base-rhel9-4-19-{{revision}}
   - name: image-expires-after
     value: 5d
   - name: build-platforms
     value:
     - linux/x86_64
+    - linux/arm64
+    - linux/ppc64le
+    - linux/s390x
   - name: dockerfile
     value: Dockerfile
   - name: hermetic
     value: 'true'
+  - name: prefetch-input
+    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-9-for-aarch64-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-aarch64-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-ppc64le-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-s390x-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-s390x-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-x86_64-appstream-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_4":{"module_hotfixes":"1"},"rhocp-4.19-for-rhel-9-aarch64-rpms":{"module_hotfixes":"1"},"rhocp-4.19-for-rhel-9-ppc64le-rpms":{"module_hotfixes":"1"},"rhocp-4.19-for-rhel-9-s390x-rpms":{"module_hotfixes":"1"},"rhocp-4.19-for-rhel-9-x86_64-rpms":{"module_hotfixes":"1"}}}}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -157,7 +162,7 @@ spec:
         name: github-app-source-auth
       params:
       - name: repository
-        value: openshift-priv/oc
+        value: openshift-priv/ocp-build-data
       - name: app-secret-name
         value: art-source-github-app
     - name: clone-repository
@@ -196,6 +201,8 @@ spec:
         value: $(params.image-expires-after)
       - name: enable-package-registry-proxy
         value: $(params.enable-package-registry-proxy)
+      - name: dev-package-managers
+        value: 'true'
       runAfter:
       - clone-repository
       taskRef:
@@ -307,7 +314,7 @@ spec:
         - name: name
           value: source-build-oci-ta
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-source-build-oci-ta:0.5.0@sha256:d5543e3e50268fc5251cb0023db6b43086eba4329d493b518c4017c53add63ad
+          value: quay.io/konflux-ci/tekton-catalog/task-source-build-oci-ta:0.4.1@sha256:c2e5665ca2ff36c16e5c3279a7af271240f2a9c9cfa946a7bea2cc9e9b49b364
         - name: kind
           value: task
         resolver: bundles
@@ -351,7 +358,7 @@ spec:
         - name: name
           value: roxctl-scan
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-roxctl-scan:0.2.1@sha256:2ec83d0ae462f71f8c85c498e5dfe25ec30be6b4e56c28192b7fa24bc4746374
+          value: quay.io/konflux-ci/tekton-catalog/task-roxctl-scan:0.2.1@sha256:aaf010390d92be26af0e588f020cef4d9d20731594fb8d09f29f20b8884d2f5a
         - name: kind
           value: task
         resolver: bundles
@@ -537,7 +544,7 @@ spec:
     - name: netrc
       optional: true
   taskRunTemplate:
-    serviceAccountName: build-pipeline-task-bundle-test-cli-4-13
+    serviceAccountName: build-pipeline-task-bundle-test-base-rhel9-4-19
   workspaces:
   - name: git-auth
     secret:
