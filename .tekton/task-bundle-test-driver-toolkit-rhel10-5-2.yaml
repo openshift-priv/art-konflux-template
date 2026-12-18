@@ -38,7 +38,7 @@ spec:
   - name: hermetic
     value: 'true'
   - name: prefetch-input
-    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-10-for-aarch64-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-aarch64-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-ppc64le-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-ppc64le-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-s390x-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-s390x-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-x86_64-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-x86_64-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-aarch64-rpms":{"module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-ppc64le-rpms":{"module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-s390x-rpms":{"module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-x86_64-rpms":{"module_hotfixes":"1"}}}}]'
+    value: '[{"type":"rpm","path":".","options":{"dnf":{"rhel-10-for-aarch64-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-aarch64-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-ppc64le-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-ppc64le-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-s390x-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-s390x-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-x86_64-appstream-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhel-10-for-x86_64-baseos-e4s-rpms__10_DOT_2":{"module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-aarch64-rpms":{"gpgcheck":"0","module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-ppc64le-rpms":{"gpgcheck":"0","module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-s390x-rpms":{"gpgcheck":"0","module_hotfixes":"1"},"rhocp-5.2-for-rhel-10-x86_64-rpms":{"gpgcheck":"0","module_hotfixes":"1"}}}}]'
   pipelineSpec:
     description: |
       This pipeline is ideal for building multi-arch container images from a Containerfile while maintaining trust after pipeline customization.
@@ -210,7 +210,7 @@ spec:
         - name: name
           value: prefetch-dependencies-oci-ta
         - name: bundle
-          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.13.0@sha256:312b93a0b90297c4f7902af3cdd09063dda7a01aebbc4776284b677878349633
+          value: quay.io/konflux-ci/tekton-catalog/task-prefetch-dependencies-oci-ta:0.12.1@sha256:66e121d176f8d4c0ac818ff7207c90cda12e03fb8748551c76e50f06ed0ddf51
         - name: kind
           value: task
         resolver: bundles

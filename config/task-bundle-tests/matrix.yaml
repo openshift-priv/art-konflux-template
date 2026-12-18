@@ -623,6 +623,9 @@ tests:
     revision: art-openshift-4.14-assembly-stream-dgk-ptp-operator-must-gather
     url: https://github.com/openshift-priv/ptp-operator
     verified-commit: 3949f1ac04d87fe412a2cb99978ae3d6f02974ce
+    # The next stream rebase needs an unpublished ose-must-gather parent.
+    # Remove the pin when the stream Dockerfile uses a released parent again.
+    pin-verified-commit: true
   params:
     build-platforms:
     - linux/x86_64
@@ -4402,6 +4405,8 @@ tests:
       prepare-sboms:
         memory: 16Gi
   enabled: true
+# The 5.2 prerelease plashets supply unsigned kernel RPMs. Match Doozer for
+# those RHOCP repos only. Remove the overrides when 5.2 switches to signed RPMs.
 - name: task-bundle-test-driver-toolkit-5-2
   group: openshift-5.2
   image: driver-toolkit
@@ -4438,12 +4443,16 @@ tests:
           rhel-9-for-x86_64-baseos-e4s-rpms__9_DOT_8:
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-9-aarch64-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-9-ppc64le-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-9-s390x-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-9-x86_64-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
   task-params:
     prefetch-dependencies:
@@ -4489,12 +4498,16 @@ tests:
           rhel-10-for-x86_64-baseos-e4s-rpms__10_DOT_2:
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-10-aarch64-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-10-ppc64le-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-10-s390x-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
           rhocp-5.2-for-rhel-10-x86_64-rpms:
+            gpgcheck: '0'
             module_hotfixes: '1'
   task-params:
     prefetch-dependencies:
