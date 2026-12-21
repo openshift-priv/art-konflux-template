@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "Etc/UTC",
+  "updateNotScheduled": false,
+  "tekton": {
+    "schedule": [
+      "* * * * 1"
+    ]
+  }
+}
